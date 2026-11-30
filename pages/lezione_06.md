@@ -725,21 +725,6 @@ level: 2
 
 ---
 
-# Riepilogo: bit, enum e macchine a stati
-
-- **Esadecimale**: una cifra = 4 bit; prefisso `0x`
-- **`stdint.h`**: tipi a dimensione fissa (`uint8_t`, `uint16_t`, `uint32_t`)
-- **Operatori**: `&`, `|`, `^`, `~`, `<<`, `>>`
-- **Un bit**: set `|=`, clear `&= ~`, toggle `^=`, test `&`, sempre con una maschera `(1u << n)`
-- **Campi di un frame**: shift e maschera
-- **`enum`** per stati ed eventi; **`switch`** per le transizioni
-- **`volatile`** per i valori che cambiano fuori dal programma
-
----
-level: 2
-
----
-
 # Conclusioni: cosa porti a casa?
 
 In coppia, senza consultare le slide, scrivete:
@@ -750,3 +735,18 @@ In coppia, senza consultare le slide, scrivete:
 - una cosa che proverete nella prossima lezione.
 
 Confrontate poi le vostre risposte con un'altra coppia.
+
+---
+level: 2
+
+---
+
+# Riepilogo: bit, enum e macchine a stati
+
+- **Esadecimale**: una cifra = 4 bit; prefisso `0x`
+- **`stdint.h`**: tipi a dimensione fissa (`uint8_t`, `uint16_t`, `uint32_t`)
+- **Operatori**: `&`, `|`, `^`, `~`, `<<`, `>>`
+- **Un bit**: set `|=`, clear `&= ~`, toggle `^=`, test `&`, sempre con una maschera `(1u << n)`
+- **Campi di un frame**: shift e maschera
+- **`enum`** per stati ed eventi; **`switch`** per le transizioni
+- **`volatile`** per i valori che cambiano fuori dal programma
