@@ -1304,54 +1304,6 @@ level: 2
 
 ---
 
-# Riepilogo: controllo del flusso
-
-## Istruzioni condizionali
-
-- **if**: esegue codice se condizione vera
-- **if-else**: sceglie tra due alternative
-- **if-else if**: gestisce più alternative ordinate
-- **switch**: scelta multipla su valore intero
-
-## Cicli (iterazioni)
-
-- **for**: numero di iterazioni noto, contatore esplicito
-- **while**: condizione valutata prima, 0+ iterazioni
-- **do-while**: condizione valutata dopo, 1+ iterazioni
-
-## Controllo cicli
-
-- **break**: esce dal ciclo immediatamente
-- **continue**: salta all'iterazione successiva
-
----
-level: 2
-
----
-
-# Best practices
-
-## Scrittura di codice chiaro
-
-1. **Indentazione consistente** - facilita lettura del codice annidato
-2. **Usa parentesi graffe** - anche per blocchi di una sola riga
-3. **Nomi variabili descrittivi** - `row`, `col` meglio di `i`, `j`
-4. **Commenti quando necessario** - spiega il "perché", non il "cosa"
-5. **Evita cicli troppo annidati** - massimo 2-3 livelli
-
-## Testing
-
-1. Testa i **casi limite** (0, 1, max)
-2. Verifica i **casi normali** (valori tipici)
-3. Controlla i **casi errati** (input non valido)
-
-**Esercitati con esempi reali per consolidare i concetti!**
-
----
-level: 2
-
----
-
 # Esercizio: contatore pari e dispari
 
 **Obiettivo:** Contare e sommare valori pari e dispari da input
@@ -1478,3 +1430,51 @@ In coppia, senza consultare le slide, scrivete:
 - una cosa che proverete nella prossima lezione.
 
 Confrontate poi le vostre risposte con un'altra coppia.
+
+---
+level: 2
+
+---
+
+# Riepilogo: controllo del flusso
+
+## Istruzioni condizionali
+
+- **if**: esegue codice se condizione vera
+- **if-else**: sceglie tra due alternative
+- **if-else if**: gestisce più alternative ordinate
+- **switch**: scelta multipla su valore intero
+
+## Cicli (iterazioni)
+
+- **for**: numero di iterazioni noto, contatore esplicito
+- **while**: condizione valutata prima, 0+ iterazioni
+- **do-while**: condizione valutata dopo, 1+ iterazioni
+
+## Controllo cicli
+
+- **break**: esce dal ciclo immediatamente
+- **continue**: salta all'iterazione successiva
+
+---
+level: 2
+
+---
+
+# Best practices
+
+## Scrittura di codice chiaro
+
+1. **Indentazione consistente** - facilita lettura del codice annidato
+2. **Usa parentesi graffe** - anche per blocchi di una sola riga
+3. **Nomi variabili descrittivi** - `row`, `col` meglio di `i`, `j`
+4. **Commenti quando necessario** - spiega il "perché", non il "cosa"
+5. **Evita cicli troppo annidati** - massimo 2-3 livelli
+
+## Testing
+
+1. Testa i **casi limite** (0, 1, max)
+2. Verifica i **casi normali** (valori tipici)
+3. Controlla i **casi errati** (input non valido)
+
+**Esercitati con esempi reali per consolidare i concetti!**

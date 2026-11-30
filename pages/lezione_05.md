@@ -1072,6 +1072,22 @@ level: 2
 
 ---
 
+# Conclusioni: cosa porti a casa?
+
+In coppia, senza consultare le slide, scrivete:
+
+- tre cose che avete imparato oggi;
+- una cosa che non avete ancora capito bene;
+- una cosa che sapete spiegare al vostro compagno: perché una funzione `swap(int a, int b)` non scambia le variabili di chi la chiama, e come si risolve con i puntatori;
+- una cosa che proverete nella prossima lezione.
+
+Confrontate poi le vostre risposte con un'altra coppia.
+
+---
+level: 2
+
+---
+
 # Riepilogo
 
 ## Funzioni
@@ -1098,19 +1114,3 @@ level: 2
 3. **Documentazione** - commenta cosa fa la funzione, non come
 4. **Limita i parametri** - massimo 4-5 parametri per leggibilità
 5. **Usa const** per parametri che non devono essere modificati
-
----
-level: 2
-
----
-
-# Conclusioni: cosa porti a casa?
-
-In coppia, senza consultare le slide, scrivete:
-
-- tre cose che avete imparato oggi;
-- una cosa che non avete ancora capito bene;
-- una cosa che sapete spiegare al vostro compagno: perché una funzione `swap(int a, int b)` non scambia le variabili di chi la chiama, e come si risolve con i puntatori;
-- una cosa che proverete nella prossima lezione.
-
-Confrontate poi le vostre risposte con un'altra coppia.
