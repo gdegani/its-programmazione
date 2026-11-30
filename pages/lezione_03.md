@@ -14,6 +14,28 @@ level: 2
 
 ---
 
+# Connessioni: cosa ricordi della lezione 2?
+
+In coppia:
+
+1. Prevedete l'output senza eseguire il programma:
+
+```c
+int raw = 7;
+float half = raw / 2;
+printf("%.1f\n", half);
+```
+
+2. Con `temp = 85` e `limit = 80`, quanto vale `temp > limit && temp < 100`?
+3. Eseguite il programma e confrontate il risultato con la previsione.
+
+**Domanda finale:** come si fa a stampare `ALARM` solo se la temperatura supera il limite?
+
+---
+level: 2
+
+---
+
 # Controllo del flusso di esecuzione
 
 Finora abbiamo visto programmi che eseguono le istruzioni in **sequenza** (una dopo l'altra).
@@ -1440,3 +1462,19 @@ Enter a number: 24
 Vedi `example08` per la soluzione completa.
 
 </div>
+
+---
+level: 2
+
+---
+
+# Conclusioni: cosa porti a casa?
+
+In coppia, senza consultare le slide, scrivete:
+
+- tre cose che avete imparato oggi;
+- una cosa che non avete ancora capito bene;
+- una cosa che sapete spiegare al vostro compagno: la differenza tra `while` e `do-while`, con un esempio di quando serve il secondo;
+- una cosa che proverete nella prossima lezione.
+
+Confrontate poi le vostre risposte con un'altra coppia.

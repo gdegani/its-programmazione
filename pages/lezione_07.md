@@ -14,6 +14,21 @@ level: 2
 
 ---
 
+# Connessioni: cosa ricordi della lezione 6?
+
+In coppia:
+
+1. Con `uint8_t status = 0xA5;`, quali bit valgono `1`?
+2. Scrivete un `enum` con tre stati di una macchina: `IDLE`, `RUNNING`, `ERROR`.
+3. Confrontate le vostre risposte con un'altra coppia.
+
+**Domanda finale:** una misura ha un identificatore, una temperatura e uno stato: come si tengono insieme in una sola variabile?
+
+---
+level: 2
+
+---
+
 # Cos'è una struttura?
 
 Una **struttura** (struct) è un tipo di dato composito che raggruppa variabili di tipi diversi sotto un unico nome.
@@ -1014,3 +1029,19 @@ level: 2
 - Scrivere un programma che legga da un file di testo una sequenza di interi (numero di valori ignoto), li memorizzi in un vettore allocato dinamicamente e stampi media, minimo e massimo. Usare `realloc` per crescere il vettore mentre si legge il file.
 - Leggere da un file di testo una lista di nomi (max 30 caratteri ciascuno), salvarli in un array di stringhe allocato dinamicamente e scrivere su un secondo file solo i nomi che iniziano per vocale. Gestire correttamente la deallocazione di tutte le stringhe.
 - Implementare una rubrica semplice: leggere righe "nome numero" da un file, memorizzarle in un array di struct allocato dinamicamente, ordinare per nome e riscrivere su un nuovo file la rubrica ordinata. Prevedere il controllo di errori di apertura file e di allocazione.
+
+---
+level: 2
+
+---
+
+# Conclusioni: cosa porti a casa?
+
+In coppia, senza consultare le slide, scrivete:
+
+- tre cose che avete imparato oggi;
+- una cosa che non avete ancora capito bene;
+- una cosa che sapete spiegare al vostro compagno: perché ogni `malloc` ha il suo `free`, e quando una lista concatenata conviene a un vettore;
+- una cosa che proverete nella prossima lezione.
+
+Confrontate poi le vostre risposte con un'altra coppia.

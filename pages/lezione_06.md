@@ -14,6 +14,35 @@ level: 2
 
 ---
 
+# Connessioni: cosa ricordi della lezione 5?
+
+In coppia:
+
+1. Prevedete l'output senza eseguire il programma:
+
+```c
+void add_one(int x) { x = x + 1; }
+void add_one_ptr(int *x) { *x = *x + 1; }
+
+int main(void) {
+    int count = 5;
+    add_one(count);
+    printf("%d\n", count);
+    add_one_ptr(&count);
+    printf("%d\n", count);
+    return 0;
+}
+```
+
+2. Scrivete un `assert` che verifichi che, dopo la seconda chiamata, `count` valga `6`.
+
+**Domanda finale:** una macchina ha 8 interruttori acceso/spento: servono 8 variabili `int`?
+
+---
+level: 2
+
+---
+
 # Codifiche numeriche
 
 |Sistema|Base|Simboli|
@@ -705,3 +734,19 @@ level: 2
 - **Campi di un frame**: shift e maschera
 - **`enum`** per stati ed eventi; **`switch`** per le transizioni
 - **`volatile`** per i valori che cambiano fuori dal programma
+
+---
+level: 2
+
+---
+
+# Conclusioni: cosa porti a casa?
+
+In coppia, senza consultare le slide, scrivete:
+
+- tre cose che avete imparato oggi;
+- una cosa che non avete ancora capito bene;
+- una cosa che sapete spiegare al vostro compagno: come si controlla e si accende il bit 3 di un byte di stato;
+- una cosa che proverete nella prossima lezione.
+
+Confrontate poi le vostre risposte con un'altra coppia.
