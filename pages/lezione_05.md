@@ -14,6 +14,21 @@ level: 2
 
 ---
 
+# Connessioni: cosa ricordi della lezione 4?
+
+In coppia:
+
+1. Dato `int values[4] = {10, 20, 30, 40};`, quanto vale `values[4]`?
+2. Quanti byte servono per memorizzare la stringa `"OK"`?
+3. Scrivete il ciclo che somma i quattro valori e confrontatelo con quello di un'altra coppia.
+
+**Domanda finale:** se la somma serve in due punti del programma, copiate il codice due volte?
+
+---
+level: 2
+
+---
+
 # Funzioni in C
 
 ## Perché usare le funzioni?
@@ -1083,3 +1098,19 @@ level: 2
 3. **Documentazione** - commenta cosa fa la funzione, non come
 4. **Limita i parametri** - massimo 4-5 parametri per leggibilità
 5. **Usa const** per parametri che non devono essere modificati
+
+---
+level: 2
+
+---
+
+# Conclusioni: cosa porti a casa?
+
+In coppia, senza consultare le slide, scrivete:
+
+- tre cose che avete imparato oggi;
+- una cosa che non avete ancora capito bene;
+- una cosa che sapete spiegare al vostro compagno: perché una funzione `swap(int a, int b)` non scambia le variabili di chi la chiama, e come si risolve con i puntatori;
+- una cosa che proverete nella prossima lezione.
+
+Confrontate poi le vostre risposte con un'altra coppia.
