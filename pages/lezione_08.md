@@ -14,6 +14,21 @@ level: 2
 
 ---
 
+# Connessioni: cosa ricordate del corso?
+
+In coppia, in 5 minuti, senza consultare le slide:
+
+- elencate i cinque argomenti più importanti del corso;
+- scegliete quello che vi sembra più difficile e spiegatelo al compagno;
+- dite quale errore avete fatto più spesso scrivendo i programmi.
+
+Poi il test si fa individualmente.
+
+---
+level: 2
+
+---
+
 # La verifica finale
 
 Test di **20 domande a risposta multipla**, 30 punti in totale.
@@ -105,3 +120,16 @@ Il corso prosegue con il modulo **"Programmazione assistita dall'AI"** (16 ore, 
 
 - Si lavora sul codice C scritto in questo corso: il progetto diventa il caso di studio
 - Prima dell'inizio: richiedere la licenza gratuita di GitHub Education per Copilot, perché la verifica dello stato di studente può richiedere alcuni giorni
+
+---
+level: 2
+
+---
+
+# Conclusioni: cosa porti a casa dal corso?
+
+In coppia, senza consultare le slide, scrivete:
+
+- tre cose che sapete fare ora e che all'inizio del corso non sapevate fare;
+- un argomento che vorreste approfondire nel modulo sull'AI;
+- una cosa che consigliereste a un collega che inizia questo corso.

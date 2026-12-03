@@ -14,6 +14,30 @@ level: 2
 
 ---
 
+# Connessioni: cosa ricordi della lezione 3?
+
+In coppia:
+
+1. Prevedete l'output senza eseguire il programma:
+
+```c
+int total = 0;
+for (int i = 1; i <= 4; i++) {
+    total += i * 2;
+}
+printf("%d\n", total);
+```
+
+2. Che differenza c'è tra `break` e `continue`?
+3. Eseguite il programma e confrontate il risultato con la previsione.
+
+**Domanda finale:** se una macchina invia 100 misure, scrivereste 100 variabili diverse?
+
+---
+level: 2
+
+---
+
 # Perché abbiamo bisogno dei vettori?
 
 Immaginiamo di dover gestire 100 letture di temperatura di un sensore:
@@ -686,3 +710,19 @@ Scrivere un programma che:
 - Stampa anche la stringa invertita su una sola riga
 
 **Suggerimento**: Usa un loop che parte dalla fine della stringa verso l'inizio
+
+---
+level: 2
+
+---
+
+# Conclusioni: cosa porti a casa?
+
+In coppia, senza consultare le slide, scrivete:
+
+- tre cose che avete imparato oggi;
+- una cosa che non avete ancora capito bene;
+- una cosa che sapete spiegare al vostro compagno: perché un vettore di N elementi ha gli indici da 0 a N-1, e perché la stringa `"OK"` occupa 3 byte;
+- una cosa che proverete nella prossima lezione.
+
+Confrontate poi le vostre risposte con un'altra coppia.

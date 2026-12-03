@@ -14,6 +14,28 @@ level: 2
 
 ---
 
+# Connessioni: cosa ricordi della lezione 2?
+
+In coppia:
+
+1. Prevedete l'output senza eseguire il programma:
+
+```c
+int raw = 7;
+float half = raw / 2;
+printf("%.1f\n", half);
+```
+
+2. Con `temp = 85` e `limit = 80`, quanto vale `temp > limit && temp < 100`?
+3. Eseguite il programma e confrontate il risultato con la previsione.
+
+**Domanda finale:** come si fa a stampare `ALARM` solo se la temperatura supera il limite?
+
+---
+level: 2
+
+---
+
 # Controllo del flusso di esecuzione
 
 Finora abbiamo visto programmi che eseguono le istruzioni in **sequenza** (una dopo l'altra).
@@ -1282,54 +1304,6 @@ level: 2
 
 ---
 
-# Riepilogo: controllo del flusso
-
-## Istruzioni condizionali
-
-- **if**: esegue codice se condizione vera
-- **if-else**: sceglie tra due alternative
-- **if-else if**: gestisce più alternative ordinate
-- **switch**: scelta multipla su valore intero
-
-## Cicli (iterazioni)
-
-- **for**: numero di iterazioni noto, contatore esplicito
-- **while**: condizione valutata prima, 0+ iterazioni
-- **do-while**: condizione valutata dopo, 1+ iterazioni
-
-## Controllo cicli
-
-- **break**: esce dal ciclo immediatamente
-- **continue**: salta all'iterazione successiva
-
----
-level: 2
-
----
-
-# Best practices
-
-## Scrittura di codice chiaro
-
-1. **Indentazione consistente** - facilita lettura del codice annidato
-2. **Usa parentesi graffe** - anche per blocchi di una sola riga
-3. **Nomi variabili descrittivi** - `row`, `col` meglio di `i`, `j`
-4. **Commenti quando necessario** - spiega il "perché", non il "cosa"
-5. **Evita cicli troppo annidati** - massimo 2-3 livelli
-
-## Testing
-
-1. Testa i **casi limite** (0, 1, max)
-2. Verifica i **casi normali** (valori tipici)
-3. Controlla i **casi errati** (input non valido)
-
-**Esercitati con esempi reali per consolidare i concetti!**
-
----
-level: 2
-
----
-
 # Esercizio: contatore pari e dispari
 
 **Obiettivo:** Contare e sommare valori pari e dispari da input
@@ -1440,3 +1414,67 @@ Enter a number: 24
 Vedi `example08` per la soluzione completa.
 
 </div>
+
+---
+level: 2
+
+---
+
+# Conclusioni: cosa porti a casa?
+
+In coppia, senza consultare le slide, scrivete:
+
+- tre cose che avete imparato oggi;
+- una cosa che non avete ancora capito bene;
+- una cosa che sapete spiegare al vostro compagno: la differenza tra `while` e `do-while`, con un esempio di quando serve il secondo;
+- una cosa che proverete nella prossima lezione.
+
+Confrontate poi le vostre risposte con un'altra coppia.
+
+---
+level: 2
+
+---
+
+# Riepilogo: controllo del flusso
+
+## Istruzioni condizionali
+
+- **if**: esegue codice se condizione vera
+- **if-else**: sceglie tra due alternative
+- **if-else if**: gestisce più alternative ordinate
+- **switch**: scelta multipla su valore intero
+
+## Cicli (iterazioni)
+
+- **for**: numero di iterazioni noto, contatore esplicito
+- **while**: condizione valutata prima, 0+ iterazioni
+- **do-while**: condizione valutata dopo, 1+ iterazioni
+
+## Controllo cicli
+
+- **break**: esce dal ciclo immediatamente
+- **continue**: salta all'iterazione successiva
+
+---
+level: 2
+
+---
+
+# Best practices
+
+## Scrittura di codice chiaro
+
+1. **Indentazione consistente** - facilita lettura del codice annidato
+2. **Usa parentesi graffe** - anche per blocchi di una sola riga
+3. **Nomi variabili descrittivi** - `row`, `col` meglio di `i`, `j`
+4. **Commenti quando necessario** - spiega il "perché", non il "cosa"
+5. **Evita cicli troppo annidati** - massimo 2-3 livelli
+
+## Testing
+
+1. Testa i **casi limite** (0, 1, max)
+2. Verifica i **casi normali** (valori tipici)
+3. Controlla i **casi errati** (input non valido)
+
+**Esercitati con esempi reali per consolidare i concetti!**

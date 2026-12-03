@@ -796,3 +796,19 @@ Scrivere un programma che legge due misure di temperatura (`float`) e stampa:
 - `1` se differiscono di più di 5 gradi, altrimenti `0`
 
 Suggerimento: la differenza in valore assoluto si ottiene senza funzioni con due confronti.
+
+---
+level: 2
+
+---
+
+# Conclusioni: cosa porti a casa?
+
+In coppia, senza consultare le slide, scrivete:
+
+- tre cose che avete imparato oggi;
+- una cosa che non avete ancora capito bene;
+- una cosa che sapete spiegare al vostro compagno: perché `7 / 2` fa `3` e come si ottiene `3.5`;
+- una cosa che proverete nella prossima lezione.
+
+Confrontate poi le vostre risposte con un'altra coppia.
