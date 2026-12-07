@@ -1,0 +1,5 @@
+Factorial calculation
+Enter a number (0-12): Error! Number too large. Try again.
+Enter a number (0-12): Error! Negative number. Try again.
+Enter a number (0-12): 
+5! = 1 × 2 × 3 × 4 × 5 = 120
