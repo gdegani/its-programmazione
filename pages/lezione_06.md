@@ -235,6 +235,15 @@ level: 2
 
 ---
 
+<div class="absolute bottom-2 left-4 text-xs text-gray-400">
+source: wikipedia.org
+</div>
+
+---
+level: 2
+
+---
+
 # Dal numero al registro
 
 Un microcontrollore comanda l'hardware scrivendo **registri**: gruppi di 8, 16 o 32 bit, ognuno con un significato.
