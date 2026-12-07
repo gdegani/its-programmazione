@@ -11,17 +11,14 @@ int main(void) {
         case 'a':
             printf("Excellent!\n");
             break;
-        
         case 'B':
         case 'b':
             printf("Good\n");
             break;
-        
         case 'C':
         case 'c':
             printf("Sufficient\n");
             break;
-        
         default:
             printf("Invalid grade\n");
     }

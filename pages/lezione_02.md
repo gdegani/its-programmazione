@@ -605,19 +605,37 @@ level: 2
 
 Livello standard, in coppia.
 
-Un sensore di temperatura (per esempio un LM35) fornisce 10 mV per ogni grado Celsius. È collegato a un ADC a 10 bit con $V_{REF} = 5$ V.
+Un sensore di temperatura LM35 produce **10 mV per ogni grado Celsius**: a 25 °C dà 0,25 V. L'uscita è collegata a un ADC a **10 bit** con $V_{REF} = 5$ V, che la converte in un valore grezzo.
 
-Scrivere un programma che:
+```mermaid {scale: 0.75}
+flowchart LR
+    T[Temperatura<br/>°C] -->|"LM35<br/>10 mV/°C"| V[Tensione<br/>V]
+    V -->|"ADC 10 bit<br/>V_REF = 5 V"| R[Valore grezzo<br/>da 0 a 1023]
+```
 
-- legge il valore grezzo dell'ADC (`int`)
-- calcola la tensione in volt (attenzione: quanti livelli ha un ADC a 10 bit?)
-- calcola e stampa la temperatura in gradi Celsius con un decimale
+Il programma fa il percorso **al contrario**: legge il valore grezzo, ricava la tensione e poi la temperatura.
+
+---
+level: 2
+
+---
+
+# Esercizio 2: i passaggi
+
+Scrivere un programma che legge il valore grezzo (`int`) e stampa la temperatura con un decimale.
+
+1. **Tensione:** un ADC a 10 bit ha $2^{10} = 1024$ livelli, da 0 a 1023, quindi $V = \frac{raw}{1023} \times 5$
+2. **Temperatura:** 10 mV = 0,01 V per grado, quindi $T = \frac{V}{0.01} = V \times 100$
+
+## Esempio svolto con raw = 61
+
+$V = 61 / 1023 \times 5 = 0.298$ V, quindi $T = 0.298 \times 100 = 29.8$ °C
 
 ## Prove
 
-- `0` → `0.0`
-- `61` → `29.8`
-- `205` → `100.2`
+`0` → `0.0`, `61` → `29.8`, `205` → `100.2`
+
+Attenzione alla divisione tra interi (slide "Esempio: lettura di un ADC"): `raw / 1023` vale 0.
 
 ---
 level: 2

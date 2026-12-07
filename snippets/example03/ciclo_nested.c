@@ -8,7 +8,7 @@ int main(void)
     for (i = 1; i <= 4; i++)
     {
         // Outer loop
-        for (j = 1; j <4 ; j++)
+        for (j = 1; j < 4; j++)
         {
             // Inner loop
             printf("%d,%d ", i, j);

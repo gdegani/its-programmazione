@@ -10,7 +10,7 @@ int example_while2(void) {
         sum += v;
         scanf("%d", &v);
     }
-    printf("Sum: %d", sum);
+    printf("Sum: %d\n", sum);
     // #endregion
     return 0;
 }
