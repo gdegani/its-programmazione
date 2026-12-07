@@ -15,7 +15,7 @@
  * Usage: node scripts/check-language.js
  */
 
-import { readdirSync, statSync, readFileSync } from 'fs';
+import { readdirSync, statSync, readFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -87,7 +87,18 @@ function getSnippetDirs() {
       const numA = parseInt(a.replace('example', ''));
       const numB = parseInt(b.replace('example', ''));
       return numA - numB;
-    });
+    })
+    .concat(getOnlineGdbDirs());
+}
+
+// Copies of the OnlineGDB assignments: snippets/onlinegdb/NNN-title/
+function getOnlineGdbDirs() {
+  const base = join(SNIPPETS_DIR, 'onlinegdb');
+  if (!existsSync(base)) return [];
+  return readdirSync(base)
+    .filter(name => /^\d{3}-/.test(name) && statSync(join(base, name)).isDirectory())
+    .sort()
+    .map(name => join('onlinegdb', name));
 }
 
 function getCFiles(dirPath) {

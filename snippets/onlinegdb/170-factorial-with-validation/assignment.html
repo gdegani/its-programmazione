@@ -1,0 +1,12 @@
+<h3>Esercizio: fattoriale con validazione</h3>
+<p><b>Obiettivo:</b> calcolare il fattoriale di un numero con validazione dell'input.</p>
+<ol><li>Chiedi all'utente un numero intero tra 0 e 12</li><li>Se il numero non è valido, continua a chiederlo (usa <code>do-while</code>)</li><li>Calcola il fattoriale del numero (n! = 1 × 2 × 3 × ... × n)</li><li>Stampa il risultato</li><li>Nota: 0! = 1 per definizione; in questo caso stampare <code>0! = 1</code></li></ol>
+<h4>Esempio di esecuzione</h4><pre>Factorial calculation
+Enter a number (0-12): 15
+Error! Number too large. Try again.
+Enter a number (0-12): -3
+Error! Negative number. Try again.
+Enter a number (0-12): 5
+
+5! = 1 × 2 × 3 × 4 × 5 = 120</pre>
+<p><b>Suggerimento:</b> usa una variabile <code>factorial = 1</code> e moltiplica in un ciclo <code>for</code>. Il simbolo <code>×</code> si può scrivere direttamente nella stringa di <code>printf()</code>.</p><p>Il test automatico confronta l'output del programma con quello atteso, ignorando gli spazi: i messaggi devono essere scritti esattamente come indicato. I valori digitati in input non compaiono nell'output del test.</p>

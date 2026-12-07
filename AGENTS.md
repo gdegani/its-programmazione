@@ -11,6 +11,7 @@ The AI is not covered here: it belongs to the follow-up module, in the `its-prog
 * `slides.md`: entry point (configuration, table of contents and lesson list)
 * `pages/lezione_NN.md`: one file per lesson (01 to 08)
 * `snippets/exampleNN/`: examples (`main.c` and `CMakeLists.txt`)
+* `snippets/onlinegdb/NNN-title/`: copy of each OnlineGDB Classroom assignment (starter code, `assignment.html`, `tests/`)
 * `schedule.md`: course schedule and assessment
 * `scripts/`: `build-snippets.js` (compile all examples), `check-language.js` (English identifiers and comments), `release.sh` (archive
   an edition), `set-slide-level.mjs` (table of contents levels), `sync-agents.mjs` (shared AI assistant configuration)
@@ -25,6 +26,8 @@ Useful commands: `npm run dev`, `npm run build`, `npm run check:snippets`, `npm 
 * The final assessment is a multiple-choice test, so exercises and examples must be solvable by reading and running code, without external
   libraries.
 * Automated tests, when shown, use `assert` and CTest only.
+* Every assignment on the OnlineGDB Classroom has a copy in `snippets/onlinegdb/`, in a folder named after its number and title
+  (`010-machine-card/`). When an assignment is created or changed on OnlineGDB, add or update its folder in the same branch.
 
 <!-- BEGIN common: generated from its-programmazione/agents/common.md, edit the source and run npm run sync:agents -->
 

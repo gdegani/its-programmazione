@@ -19,7 +19,7 @@
  */
 
 import { readdirSync, statSync, existsSync, readFileSync } from 'fs';
-import { join, dirname } from 'path';
+import { join, dirname, basename } from 'path';
 import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
@@ -56,7 +56,18 @@ function getSnippetDirs() {
       const numA = parseInt(a.replace('example', ''));
       const numB = parseInt(b.replace('example', ''));
       return numA - numB;
-    });
+    })
+    .concat(getOnlineGdbDirs());
+}
+
+// Copies of the OnlineGDB assignments: snippets/onlinegdb/NNN-title/
+function getOnlineGdbDirs() {
+  const base = join(SNIPPETS_DIR, 'onlinegdb');
+  if (!existsSync(base)) return [];
+  return readdirSync(base)
+    .filter(name => /^\d{3}-/.test(name) && statSync(join(base, name)).isDirectory())
+    .sort()
+    .map(name => join('onlinegdb', name));
 }
 
 function checkCMakeAvailable() {
@@ -84,7 +95,7 @@ function buildWithGCC(snippetDir, snippetPath) {
     log(`  🔨 Building ${snippetDir} with gcc...`, 'cyan');
     
     const buildPath = join(snippetPath, BUILD_DIR_NAME);
-    const outputBinary = join(buildPath, snippetDir);
+    const outputBinary = join(buildPath, basename(snippetDir));
     const sources = sourceFiles.map(f => join(snippetPath, f)).join(' ');
     
     // Create build directory

@@ -1,0 +1,14 @@
+<h3>Esercizio 2: da ADC a temperatura</h3>
+
+<p>Un sensore di temperatura LM35 produce <b>10 mV per ogni grado Celsius</b>: a 25 °C dà 0,25 V. L'uscita è collegata a un ADC a <b>10 bit</b> con V<sub>REF</sub> = 5 V, che la converte in un valore grezzo:</p>
+<pre>Temperatura (°C) --LM35, 10 mV/°C--&gt; Tensione (V) --ADC 10 bit, VREF = 5 V--&gt; Valore grezzo (0-1023)</pre>
+<p>Il programma fa il percorso <b>al contrario</b>: legge il valore grezzo, ricava la tensione e poi la temperatura.</p>
+<h4>I passaggi</h4>
+<ol><li><b>Tensione:</b> un ADC a 10 bit ha 2<sup>10</sup> = 1024 livelli, da 0 a 1023, quindi <code>V = raw / 1023 × 5</code></li><li><b>Temperatura:</b> 10 mV = 0,01 V per grado, quindi <code>T = V / 0.01 = V × 100</code></li></ol>
+<h4>Esempio svolto con raw = 61</h4>
+<p>V = 61 / 1023 × 5 = 0.298 V, quindi T = 0.298 × 100 = 29.8 °C</p>
+<p>Attenzione alla divisione tra interi: <code>raw / 1023</code> tra due <code>int</code> vale 0.</p>
+<h4>Formato dell'output</h4>
+<p>Il programma non stampa messaggi di richiesta: stampa solo la temperatura con un decimale, su una riga, per esempio <code>29.8</code>.</p>
+<h4>Prove</h4>
+<ul><li><code>0</code> → <code>0.0</code></li><li><code>61</code> → <code>29.8</code></li><li><code>205</code> → <code>100.2</code></li></ul>

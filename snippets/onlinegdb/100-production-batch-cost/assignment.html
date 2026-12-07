@@ -1,0 +1,10 @@
+<h3>Esercizio: costo di un lotto di produzione</h3>
+<p>Stesso schema del carrello, applicato a un lotto di pezzi.</p>
+<h4>Input richiesto</h4><ul><li>Il numero di pezzi del lotto (<code>int</code>) e il costo unitario di produzione (<code>float</code>)</li></ul>
+<p>Il costo fisso di attrezzaggio della macchina vale sempre 150.00: definirlo come costante nel programma.</p>
+<h4>Calcoli da eseguire</h4><ul><li>Se il lotto supera i 500 pezzi, sconto del 5% sul costo dei pezzi</li><li>Aggiungere il costo di attrezzaggio, poi l'IVA del 22%</li></ul>
+<h4>Output</h4><p>Il programma non stampa messaggi di richiesta. Con input <code>800 2.50</code>:</p>
+<pre>Pieces: 800   Unit cost: 2.50
+Parts cost: 2000.00   Discount: 100.00
+Setup: 150.00   Taxable amount: 2050.00
+VAT (22%): 451.00     Total: 2501.00</pre><p>Il test automatico confronta l'output del programma con quello atteso, ignorando gli spazi: i messaggi devono essere scritti esattamente come indicato. I valori digitati in input non compaiono nell'output del test.</p>
