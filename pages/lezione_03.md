@@ -54,8 +54,6 @@ Ripetere blocchi di codice **più volte**
 
 - `for`, `while`, `do-while`
 
-Queste strutture sono fondamentali per scrivere programmi che prendono decisioni e automatizzano operazioni ripetitive.
-
 ---
 level: 2
 
@@ -663,11 +661,7 @@ Terminato il ciclo, il valore di `i` è 1001.
 
 ::right::
 
-<Transform :scale="2">
-
 <<< @/snippets/example03/ciclo_while.c#ciclo c {*}{lines:true}
-
-</Transform>
 
 ---
 layout: two-cols
@@ -681,11 +675,7 @@ Somma dei valori introdotti finché non viene immesso il valore 0.
 
 ::right::
 
-<Transform :scale="2">
-
 <<< @/snippets/example03/ciclo_while2.c#ciclo c {*}{lines:true}
-
-</Transform>
 
 ---
 layout: two-cols
@@ -701,11 +691,7 @@ I due esempi a fianco sono equivalenti.
 
 ::right::
 
-<Transform :scale="2">
-
 <<< @/snippets/example03/ciclo_for_while.c#ciclo c {*}{lines:true}
-
-</Transform>
 
 ---
 layout: two-cols
@@ -755,11 +741,7 @@ Anche questo esempio è equivalente ai precedenti, ma garantisce almeno una esec
 
 ::right::
 
-<Transform :scale="2">
-
 <<< @/snippets/example03/ciclo_do_while.c#ciclo c {*}{lines:true}
-
-</Transform>
 
 ---
 level: 2
@@ -842,11 +824,12 @@ Si richiede la temperatura finché è un numero nel campo del sensore, con `whil
 <<< @/snippets/example42/main.c#validation c {*}{lines:true}
 
 ---
+layout: two-cols
 level: 2
 
 ---
 
-# Controllo del flusso nei cicli: `break` e `continue`
+# `break` e `continue`
 
 ## BREAK
 
@@ -859,6 +842,8 @@ for (int i = 0; i < 10; i++) {
 }
 // Output: 0 1 2 3 4
 ```
+
+::right::
 
 ## CONTINUE
 
@@ -901,9 +886,9 @@ level: 2
 
 # Esempio pratico: monitor di temperatura
 
-Cinque letture: avviso sopra 80, allarme sopra 100 con `break`, minimo, massimo e somma.
+Cinque letture con avviso sopra 80, allarme e `break` sopra 100.
 
-<<< @/snippets/example43/main.c#monitor c {*}{lines:true,maxHeight:'320px'}
+<<< @/snippets/example43/main.c#monitor c {*}{lines:true}
 
 ---
 level: 2
@@ -944,28 +929,33 @@ Il ciclo interno ricomincia da capo a ogni giro del ciclo esterno.
 
 ::right::
 
-<Transform :scale="1.4">
-
 <<< @/snippets/example03/ciclo_nested.c#ciclo c {*}{lines:true}
 
-</Transform>
-
 ---
+layout: two-cols
 level: 2
 
 ---
 
-# Cicli annidati: sensori e campioni
+# Cicli annidati: sensori e letture
 
-Il ciclo esterno scorre i sensori, quello interno i campioni di ciascun sensore.
+Tre sensori, quattro letture ciascuno: per ogni sensore si stampa la media.
 
-<<< @/snippets/example45/main.c#nested c {*}{lines:true}
+- **Ciclo esterno**: un giro per sensore, `sum` riparte da 0
+- **Ciclo interno**: legge le 4 letture del sensore e le somma
 
 ```text
-Sensor 1: 25.5 26.0 26.5 27.0  | average 26.25
-Sensor 2: 30.5 31.0 31.5 32.0  | average 31.25
-Sensor 3: 35.5 36.0 36.5 37.0  | average 36.25
+Sensor 1, 4 readings: 25 26 27 26
+Average: 26.00
+Sensor 2, 4 readings: 30 31 31 32
+Average: 31.00
+Sensor 3, 4 readings: 35 36 37 36
+Average: 36.00
 ```
+
+::right::
+
+<<< @/snippets/example45/main.c#nested c {*}{lines:true}
 
 ---
 level: 2
@@ -1038,7 +1028,7 @@ level: 2
 
 ---
 
-# Esercizio: verifica numero all'interno di un intervallo
+# Esercizio: numero in un intervallo
 
 1. Chiedi all'utente due numeri: limite inferiore e superiore
 2. Chiedi all'utente un numero da cercare
@@ -1135,7 +1125,7 @@ while (i < 10) {
 int x = 5;
 while (x > 0) {
     printf("x = %d\n", x);
-    x = x + 1;  // ❌ Increases instead of decreasing!
+    x = x + 1;  // ❌ Wrong direction!
 }
 // x becomes 6, 7, 8... never reaches 0
 ```
@@ -1239,24 +1229,26 @@ level: 2
 
 ---
 
-# Il debugger di CLion
+# Il debugger
 
 Un debugger permette di fermare il programma e osservarne l'esecuzione passo per passo.
 
-1. **Breakpoint**: clic nel margine a sinistra della riga, dove il programma deve fermarsi
-2. **Avvio**: *Debug* (icona con l'insetto) al posto di *Run*
+1. **Breakpoint**: si segna la riga dove il programma deve fermarsi
+2. **Avvio**: si esegue il programma in modalità *debug*, non con il semplice *run*
 3. **Passo per passo**:
-   - *Step Over* (F8): esegue la riga corrente
-   - *Step Into* (F7): entra nella funzione chiamata
-   - *Resume* (F9): prosegue fino al prossimo breakpoint
-4. **Variables** e **Watches**: valori delle variabili a ogni passo
+   - *Step over*: esegue la riga corrente
+   - *Step into*: entra nella funzione chiamata
+   - *Continue*: prosegue fino al prossimo breakpoint
+4. **Variabili**: il debugger mostra il valore delle variabili a ogni passo
+
+Gli stessi comandi ci sono in ogni debugger, anche in OnlineGDB.
 
 ---
 level: 2
 
 ---
 
-# Il debugger di CLion: demo sul ciclo
+# Il debugger: demo sul ciclo
 
 ```c
 int sum = 0;
@@ -1266,9 +1258,9 @@ for (int i = 1; i <= 5; i++) {
 printf("%d\n", sum);
 ```
 
-- Osservare `i` e `sum` a ogni iterazione con *Resume*
-- *Breakpoint condizionale* (clic destro sul breakpoint): fermarsi solo quando `i == 4`
-- In coppia: il *navigator* prevede il valore di `sum` prima di ogni passo, il *driver* controlla nella finestra *Variables*
+- Osservare `i` e `sum` a ogni iterazione con *Continue*
+- *Breakpoint condizionale*: fermarsi solo quando `i == 4`
+- In coppia: il *navigator* prevede il valore di `sum` prima di ogni passo, il *driver* lo controlla nel debugger
 
 ---
 level: 2
@@ -1388,6 +1380,7 @@ Enter a number (0-12): 5
 **Suggerimento:** Usa una variabile `factorial = 1` e moltiplica in un ciclo `for`.
 
 ---
+layout: two-cols
 level: 2
 
 ---
@@ -1401,6 +1394,8 @@ level: 2
 3. Un numero è primo se è divisibile solo per 1 e per se stesso
 4. Stampa se il numero è primo o no
 5. Bonus: mostra il primo divisore trovato se non è primo
+
+::right::
 
 **Esempio di esecuzione:**
 
@@ -1431,6 +1426,7 @@ In coppia, senza consultare le slide, scrivete:
 Confrontate poi le vostre risposte con un'altra coppia.
 
 ---
+layout: two-cols
 level: 2
 
 ---
@@ -1443,6 +1439,8 @@ level: 2
 - **if-else**: sceglie tra due alternative
 - **if-else if**: gestisce più alternative ordinate
 - **switch**: scelta multipla su valore intero
+
+::right::
 
 ## Cicli (iterazioni)
 
