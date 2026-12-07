@@ -279,12 +279,12 @@ level: 2
 
 # Quando usare `if`, `if-else` o `if` annidati
 
-| Situazione | Struttura da usare | Esempio |
-|------------|-------------------|---------|
-| Una sola condizione da verificare | `if` | "Accendi la ventola se la temperatura è alta" |
-| Due alternative mutualmente esclusive | `if-else` | "Macchina in marcia o ferma", "maggiorenne o minorenne" |
-| Più di due alternative ordinate | `if-else if-else` | "Temperatura: normale, avviso, allarme", "voto" |
-| Molte alternative su stesso valore | `switch` | "Stato della macchina", "menu con 5+ opzioni" |
+| Situazione | Struttura | Esempio |
+|------------|-----------|---------|
+| Una sola condizione | `if` | Accendere la ventola se la temperatura è alta |
+| Due alternative che si escludono | `if-else` | Macchina in marcia o ferma |
+| Più di due alternative ordinate | `if-else if-else` | Temperatura normale, avviso, allarme |
+| Molti valori della stessa variabile | `switch` | Stato della macchina, menu con 5+ opzioni |
 
 ---
 level: 2
@@ -1174,10 +1174,10 @@ level: 2
 
 | Problema | Prevenzione | Esempio |
 |----------|-------------|---------|
-| **Off-by-one** | • Controlla condizione: `<` vs `<=`<br>• Pensa: "Quante iterazioni voglio?" | `for (int i = 0; i < 10; i++)` per 10 elementi |
-| **Ciclo infinito** | • Verifica che la condizione possa diventare falsa<br>• Assicurati che l'incremento vada nella direzione giusta | `while (x > 0)` → serve `x--` non `x++` |
-| **Variabili non inizializzate** | • Sempre inizializzare variabili di accumulazione<br>• Contatori iniziano a 0, somme a 0, prodotti a 1 | `int sum = 0;` prima del ciclo |
-| **Modifica indice nel ciclo** | • Non modificare la variabile di controllo del `for` nel corpo<br>• Usa variabili separate se necessario | Evita `for (int i = 0; i < n; i++) { i++; }` |
+| **Off-by-one** | Contare le iterazioni volute: `<` o `<=`? | `for (int i = 0; i < 10; i++)`: 10 giri |
+| **Ciclo infinito** | La condizione deve poter diventare falsa | `while (x > 0)` richiede `x--`, non `x++` |
+| **Variabili non inizializzate** | Contatori e somme a 0, prodotti a 1 | `int sum = 0;` prima del ciclo |
+| **Indice modificato** | Non cambiare l'indice del `for` nel corpo | Niente `i++` dentro il corpo del `for` |
 
 ---
 level: 2
