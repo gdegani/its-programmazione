@@ -5,18 +5,13 @@ int main(void) {
     const float WARNING = 80.0f;
     const float ALARM = 100.0f;
     const int SAMPLES = 5;
-
-    float value, min, max;
-    float sum = 0;
-
+    float value, min, max, sum = 0;
     for (int i = 1; i <= SAMPLES; i++) {
         printf("Reading %d: ", i);
         scanf("%f", &value);
-
         if (i == 1 || value < min) { min = value; }
         if (i == 1 || value > max) { max = value; }
         sum += value;
-
         if (value >= ALARM) {
             printf("ALARM: stopping the acquisition\n");
             break;

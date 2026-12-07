@@ -3,7 +3,6 @@
 int main(void) {
     // #region demo
     int grade = 75;
-
     if (grade >= 90) {
         printf("Excellent\n");
     } else if (grade >= 75) {

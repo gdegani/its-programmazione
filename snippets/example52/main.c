@@ -5,7 +5,6 @@ int main(void) {
     char grade;
     printf("Enter the grade (A-F): ");
     scanf(" %c", &grade);
-
     switch (grade) {
         case 'A':
         case 'a':
