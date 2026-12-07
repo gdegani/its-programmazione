@@ -13,12 +13,8 @@ int main(void) {
         printf("Reading %d: ", i);
         scanf("%f", &value);
 
-        if (i == 1 || value < min) {
-            min = value;
-        }
-        if (i == 1 || value > max) {
-            max = value;
-        }
+        if (i == 1 || value < min) { min = value; }
+        if (i == 1 || value > max) { max = value; }
         sum += value;
 
         if (value >= ALARM) {

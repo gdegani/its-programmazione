@@ -862,7 +862,7 @@ level: 2
 
 # Esercizio: la scheda della macchina
 
-Livello base, in coppia: scambiatevi i ruoli a metà esercizio.
+Scambiatevi i ruoli a metà esercizio.
 
 Scrivere un programma che stampa con `printf()` esattamente questo testo:
 
@@ -887,7 +887,7 @@ level: 2
 
 # Esercizio: il pannello di allarme
 
-Livello standard, in coppia: scambiatevi i ruoli a ogni riga.
+Scambiatevi i ruoli a ogni riga.
 
 Scrivere un programma che stampa con `printf()` questo pannello, usando una sola istruzione `printf()` per riga:
 

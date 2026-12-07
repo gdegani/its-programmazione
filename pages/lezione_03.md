@@ -68,7 +68,7 @@ Gli operatori relazionali e logici sono nella lezione 2. Qui conta un solo punto
 - `0` = falso
 - qualsiasi valore ≠ 0 = vero
 
-Una condizione può quindi essere anche un valore, non solo un confronto:
+Una condizione può quindi essere valutata anche esaminando un valore, non solo un confronto:
 
 ```c
 int alarm = 1;                    // 1 = alarm active
@@ -98,11 +98,11 @@ level: 2
 
 ```mermaid {scale: 0.7, alt: 'Flowchart showing if statement control flow'}
 flowchart TD
-    Start([Start]) --> Condition{Is condition <br/> verified?}
-    Condition -- Yes --> Action1[Action if True]
-    Action1 -->   J@{ shape: f-circ, label: "Junction" }
+    Start([Inizio]) --> Condition{Condizione <br/> verificata?}
+    Condition -- Sì --> Action1[Blocco di istruzioni]
+    Action1 -->   J@{ shape: f-circ, label: "" }
     Condition -- No --> J
-    J --> End([End])
+    J --> End([Fine])
 ```
 
 ---
@@ -179,9 +179,9 @@ level: 2
 
 # Esempio pratico: `if`
 
-Chiede un numero e, se è positivo, lo stampa.
+Nel carrello della spesa lo sconto del 10% si applica solo con più di 10 oggetti.
 
-Le parentesi `{}` sono richieste avendo un blocco di più istruzioni.
+Le parentesi `{}` sono necessarie perché il blocco contiene due istruzioni.
 
 <<< @/snippets/example04/main.c#blocco_if c {*}{lines:true}
 
@@ -201,12 +201,12 @@ level: 2
 
 ```mermaid {scale: 0.7, alt: 'Flowchart showing if-else statement'}
 flowchart TD
-    Start([Start]) --> Condition{Is condition <br/> verified?}
-    Condition -- Yes --> Action1[Block 1]
-    Condition -- No --> Action2[Block 2]
-    Action1 -->   J@{ shape: f-circ, label: "Junction" }
+    Start([Inizio]) --> Condition{Condizione <br/> verificata?}
+    Condition -- Sì --> Action1[Blocco 1]
+    Condition -- No --> Action2[Blocco 2]
+    Action1 -->   J@{ shape: f-circ, label: "" }
     Action2 -->   J
-    J --> End([End])
+    J --> End([Fine])
 ```
 
 ---
@@ -253,15 +253,24 @@ level: 2
 
 <<< @/snippets/example54/main.c#demo c {*}{lines:true}
 
-Lo stesso schema vale per una temperatura: normale, avviso, allarme.
-
-<<< @/snippets/example53/main.c#demo c {*}{lines:true}
-
 ## Nota
 
 - `else if` è in realtà un `else` seguito da un altro `if`
 - La valutazione avviene dall'alto verso il basso
 - Si ferma alla prima condizione vera
+
+---
+level: 2
+
+---
+
+# `if-else` annidati: soglie di temperatura
+
+Lo stesso schema vale per una temperatura: normale, avviso, allarme.
+
+<<< @/snippets/example53/main.c#demo c {*}{lines:true}
+
+L'ordine delle condizioni conta: si controlla prima la soglia più alta. Se il primo test fosse `temp >= 80.0f`, che cosa stamperebbe il programma con 105 gradi?
 
 ---
 level: 2
@@ -393,11 +402,11 @@ level: 2
 ```c
 int x = 2;
 switch (x) {
-    case 1: printf("Uno\n");    // Manca break!
-    case 2: printf("Due\n");    // Eseguito
-    case 3: printf("Tre\n");    // Eseguito anche questo!
+    case 1: printf("One\n");    // Missing break!
+    case 2: printf("Two\n");    // Runs
+    case 3: printf("Three\n");  // Runs as well!
 }
-// Output: Due, Tre (fall-through)
+// Output: Two, Three (fall-through)
 ```
 
 ---
@@ -423,41 +432,6 @@ level: 2
 <<< @/snippets/example52/main.c#demo c {*}{lines:true}
 
 ---
-layout: two-cols
-level: 2
-
----
-
-# Esercizio: menu con `switch`
-
-**Obiettivo:** Creare un menu interattivo usando `switch` e `do-while`
-
-**Requisiti:**
-
-1. Crea un programma calcolatrice con menu
-2. Mostra opzioni: 1=Somma, 2=Sottrazione, 3=Moltiplicazione, 4=Divisione, 5=Esci
-3. Leggi due numeri dall'utente
-4. Usa `switch` per eseguire l'operazione scelta
-5. Usa `do-while` per ripetere fino a scelta "Esci"
-
-::right::
-
-**Esempio di esecuzione:**
-
-```text
-=== CALCULATOR ===
-1. Add
-2. Subtract
-3. Multiply
-4. Divide
-5. Exit
-Choice: 1
-First number: 10
-Second number: 5
-Result: 15.00
-```
-
----
 level: 2
 
 ---
@@ -471,19 +445,12 @@ level: 2
 | **Leggibilità** | Meglio per 2-4 alternative | Meglio per 5+ alternative |
 | **Performance** | Valutazione sequenziale | Può essere ottimizzato dal compilatore |
 
-## Esempi
-
 ```c
-// ✅ Use IF for ranges
-if (age < 18) {...}
-else if (age < 65) {...}
+// ✅ IF for ranges
+if (temp < 80) { ... } else if (temp < 100) { ... }
 
-// ✅ Use SWITCH for exact values
-switch (day_of_week) {
-    case 1: ... // Monday
-    case 2: ... // Tuesday
-    ...
-}
+// ✅ SWITCH for exact values
+switch (state) { case 0: ... case 1: ... }
 ```
 
 ---
@@ -595,7 +562,7 @@ for (initialization; condition; increment) {
 ```c
 //     ↓ start       ↓ until when?     ↓ how to proceed?
 for (int i = 0;     i < 10;            i++) {
-    printf("%d\n", i);  // ← Eseguito 10 volte (i = 0,1,2,...,9)
+    printf("%d\n", i);  // ← runs 10 times (i = 0,1,2,...,9)
 }
 ```
 
@@ -627,9 +594,7 @@ level: 2
 
 # Esercizio: Somma fino a un valore
 
-**Obiettivo:** Usare un ciclo `for` per accumulare valori
-
-**Requisiti:**
+**Obiettivo:** usare un ciclo `for` per accumulare valori.
 
 1. Chiedi all'utente un numero N
 2. Calcola la somma di tutti i numeri da 1 a N
@@ -816,7 +781,40 @@ level: 2
 
 Il caso d'uso più comune per `do-while` è un menu che deve essere mostrato almeno una volta:
 
-<<< @/snippets/example46/main.c#menu c {*}{lines:true,maxHeight:'330px'}
+<<< @/snippets/example46/main.c#menu c {*}{lines:true}
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Esercizio: menu con `switch`
+
+**Obiettivo:** creare un menu interattivo con `switch` e `do-while`.
+
+1. Crea un programma calcolatrice con menu
+2. Mostra opzioni: 1=Somma, 2=Sottrazione, 3=Moltiplicazione, 4=Divisione, 5=Esci
+3. Leggi due numeri dall'utente
+4. Usa `switch` per eseguire l'operazione scelta
+5. Usa `do-while` per ripetere fino a scelta "Esci"
+
+::right::
+
+**Esempio di esecuzione:**
+
+```text
+=== CALCULATOR ===
+1. Add
+2. Subtract
+3. Multiply
+4. Divide
+5. Exit
+Choice: 1
+First number: 10
+Second number: 5
+Result: 15.00
+```
 
 ---
 level: 2
@@ -837,13 +835,11 @@ level: 2
 
 ---
 
-# Esempio pratico: validazione input numerico
+# Esempio: validazione dell'input
 
-Lettura di una temperatura: si ripete finché il valore è un numero nel campo del sensore.
+Si richiede la temperatura finché è un numero nel campo del sensore, con `while` e `continue`.
 
-<<< @/snippets/example42/main.c#validation c {*}{lines:true,maxHeight:'330px'}
-
-Mostra come usare `while`, `continue` e la validazione dell'input.
+<<< @/snippets/example42/main.c#validation c {*}{lines:true}
 
 ---
 level: 2
@@ -907,7 +903,30 @@ level: 2
 
 Cinque letture: avviso sopra 80, allarme sopra 100 con `break`, minimo, massimo e somma.
 
-<<< @/snippets/example43/main.c#monitor c {*}{lines:true,maxHeight:'380px'}
+<<< @/snippets/example43/main.c#monitor c {*}{lines:true,maxHeight:'320px'}
+
+---
+level: 2
+
+---
+
+# Esercizio: statistiche delle misure
+
+Come il monitor di temperatura, ma con un numero di letture scelto dall'utente.
+
+1. Chiedi quante letture acquisire, tra 1 e 20; se il numero non è valido, richiedilo (`do-while`)
+2. Leggi le temperature con un ciclo `for`
+3. Calcola minimo, massimo e media; conta gli avvisi (da 80 a meno di 100) e gli allarmi (da 100 in su)
+
+```text
+Number of readings (1-20): 4
+Reading 1: 72.5
+Reading 2: 85.0
+Reading 3: 101.0
+Reading 4: 91.0
+Min: 72.5  Max: 101.0  Average: 87.4
+Warnings: 2  Alarms: 1
+```
 
 ---
 layout: two-cols
@@ -919,7 +938,9 @@ level: 2
 
 È possibile inserire un ciclo dentro un altro ciclo:
 
-## Esempio: tabella di moltiplicazione
+## Esempio: coppie di indici
+
+Il ciclo interno ricomincia da capo a ogni giro del ciclo esterno.
 
 ::right::
 
@@ -951,21 +972,15 @@ level: 2
 
 ---
 
-# Esercizio: tabellina interattiva
+# Esercizio: tavola pitagorica
 
-<div class="exercise-box">
+**Obiettivo:** usare cicli annidati per creare una tabella.
 
-**Obiettivo:** Usare cicli annidati per creare una tabella
-
-**Requisiti:**
-
-Crea un programma che stampa la tavola pitagorica (tabellina) da 1 a 10.
-
-**Output atteso:**
+Scrivere un programma che stampa la tavola pitagorica da 1 a 10:
 
 ```text
-    1   2   3   4   5   6   7   8   9  10
-  ------------------------------------
+     1   2   3   4   5   6   7   8   9  10
+   ---------------------------------------
 1 |  1   2   3   4   5   6   7   8   9  10
 2 |  2   4   6   8  10  12  14  16  18  20
 3 |  3   6   9  12  15  18  21  24  27  30
@@ -973,9 +988,7 @@ Crea un programma che stampa la tavola pitagorica (tabellina) da 1 a 10.
 10| 10  20  30  40  50  60  70  80  90 100
 ```
 
-**Suggerimento:** Usa due cicli `for` annidati (uno per righe, uno per colonne)
-
-</div>
+**Suggerimento:** due cicli `for` annidati, uno per le righe e uno per le colonne; `%4d` stampa un numero su 4 caratteri.
 
 ---
 level: 2
@@ -999,7 +1012,7 @@ level: 2
 
 ```c
 for (int i = 0; i < 10; i++) {
-    printf("%d ", i);  // ✅ i esiste qui
+    printf("%d ", i);  // ✅ i exists here
 }
 // printf("%d", i);  // ❌ ERROR: i does not exist outside the for
 ```
@@ -1027,17 +1040,15 @@ level: 2
 
 # Esercizio: verifica numero all'interno di un intervallo
 
-**Obiettivo:** Usare `break` per uscire da un ciclo di ricerca
-
-**Requisiti:**
-
 1. Chiedi all'utente due numeri: limite inferiore e superiore
 2. Chiedi all'utente un numero da cercare
-3. Usa un ciclo `for` per contare da limite inferiore a superiore
+3. Usa un ciclo `for` per contare dal limite inferiore al superiore
 4. Se trovi il numero, stampa il messaggio e usa `break`
-5. Se il ciclo termina senza trovarlo, stampa "Non trovato"
+5. Se il ciclo termina senza trovarlo, stampa `Not found`
 
 ::right::
+
+**Obiettivo:** usare `break` per uscire da un ciclo di ricerca.
 
 **Esempio:**
 
@@ -1045,7 +1056,7 @@ level: 2
 Lower bound: 1
 Upper bound: 20
 Number to find: 7
-Output: Found the number 7!
+Found the number 7!
 ```
 
 **Suggerimento:** Usa una variabile `found` per tracciare se hai trovato il numero.
@@ -1126,7 +1137,7 @@ while (x > 0) {
     printf("x = %d\n", x);
     x = x + 1;  // ❌ Increases instead of decreasing!
 }
-// x becomes 6, 7, 8... never < 0
+// x becomes 6, 7, 8... never reaches 0
 ```
 
 ::right::
@@ -1163,7 +1174,7 @@ level: 2
 
 | Problema | Prevenzione | Esempio |
 |----------|-------------|---------|
-| **Off-by-one** | • Controlla condizione: `<` vs `<=`<br>• Pensa: "Quante iterazioni voglio?"<br>• Array: sempre `i < length` | `for (int i = 0; i < 10; i++)` per 10 elementi |
+| **Off-by-one** | • Controlla condizione: `<` vs `<=`<br>• Pensa: "Quante iterazioni voglio?" | `for (int i = 0; i < 10; i++)` per 10 elementi |
 | **Ciclo infinito** | • Verifica che la condizione possa diventare falsa<br>• Assicurati che l'incremento vada nella direzione giusta | `while (x > 0)` → serve `x--` non `x++` |
 | **Variabili non inizializzate** | • Sempre inizializzare variabili di accumulazione<br>• Contatori iniziano a 0, somme a 0, prodotti a 1 | `int sum = 0;` prima del ciclo |
 | **Modifica indice nel ciclo** | • Non modificare la variabile di controllo del `for` nel corpo<br>• Usa variabili separate se necessario | Evita `for (int i = 0; i < n; i++) { i++; }` |
@@ -1266,7 +1277,7 @@ level: 2
 
 # Esercizio: trova gli errori
 
-Identifica e correggi gli errori nei seguenti frammenti di codice:
+Identificate e correggete gli errori nei seguenti frammenti di codice:
 
 ```c
 // 1. Sum of the first N numbers
@@ -1306,9 +1317,7 @@ level: 2
 
 # Esercizio: contatore pari e dispari
 
-**Obiettivo:** Contare e sommare valori pari e dispari da input
-
-**Requisiti:**
+**Obiettivo:** contare e sommare valori pari e dispari letti da input.
 
 1. Chiedi all'utente di inserire una sequenza di numeri interi positivi
 2. Termina quando l'utente inserisce 0
@@ -1348,9 +1357,7 @@ level: 2
 
 # Esercizio: fattoriale con validazione
 
-**Obiettivo:** Calcolare il fattoriale di un numero con validazione input
-
-**Requisiti:**
+**Obiettivo:** calcolare il fattoriale di un numero con validazione dell'input.
 
 1. Chiedi all'utente un numero intero tra 0 e 12
 2. Se il numero non è valido, continua a chiederlo (usa `do-while`)
@@ -1387,11 +1394,7 @@ level: 2
 
 # Esercizio: verifica numero primo
 
-<div class="exercise-box">
-
-**Obiettivo:** Verificare se un numero è primo
-
-**Requisiti:**
+**Obiettivo:** verificare se un numero è primo.
 
 1. Chiedi all'utente un numero intero positivo maggiore di 1
 2. Verifica se il numero è primo usando un ciclo
@@ -1409,11 +1412,7 @@ Enter a number: 24
 24 is not prime (divisible by 2)
 ```
 
-**Suggerimento:** Usa un ciclo `for` da 2 a n-1 e controlla `if (n % i == 0)` per trovare divisori.
-
-Vedi `example08` per la soluzione completa.
-
-</div>
+**Suggerimento:** usa un ciclo `for` da 2 a n-1 e controlla `if (n % i == 0)` per trovare i divisori; esci con `break` al primo divisore.
 
 ---
 level: 2
