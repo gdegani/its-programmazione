@@ -68,7 +68,7 @@ Gli operatori relazionali e logici sono nella lezione 2. Qui conta un solo punto
 - `0` = falso
 - qualsiasi valore ≠ 0 = vero
 
-Una condizione può quindi essere anche un valore, non solo un confronto:
+Una condizione può quindi essere valutata anche esaminando un valore, non solo un confronto:
 
 ```c
 int alarm = 1;                    // 1 = alarm active
@@ -293,7 +293,7 @@ level: 2
 
 # Esercizio: carrello della spesa
 
-Livello base, in coppia. Scrivere un programma per la gestione elementare di un carrello della spesa.
+Scrivere un programma per la gestione elementare di un carrello della spesa.
 
 ## Input richiesto
 
@@ -337,7 +337,7 @@ level: 2
 
 # Esercizio: costo di un lotto di produzione
 
-Livello standard, in coppia. Stesso schema del carrello, applicato a un lotto di pezzi.
+Stesso schema del carrello, applicato a un lotto di pezzi.
 
 ## Input richiesto
 
@@ -594,7 +594,7 @@ level: 2
 
 # Esercizio: Somma fino a un valore
 
-Livello base, in coppia. **Obiettivo:** usare un ciclo `for` per accumulare valori.
+**Obiettivo:** usare un ciclo `for` per accumulare valori.
 
 1. Chiedi all'utente un numero N
 2. Calcola la somma di tutti i numeri da 1 a N
@@ -781,7 +781,7 @@ level: 2
 
 Il caso d'uso più comune per `do-while` è un menu che deve essere mostrato almeno una volta:
 
-<<< @/snippets/example46/main.c#menu c {*}{lines:true,maxHeight:'330px'}
+<<< @/snippets/example46/main.c#menu c {*}{lines:true}
 
 ---
 layout: two-cols
@@ -791,7 +791,7 @@ level: 2
 
 # Esercizio: menu con `switch`
 
-Livello standard, in coppia. **Obiettivo:** creare un menu interattivo con `switch` e `do-while`.
+**Obiettivo:** creare un menu interattivo con `switch` e `do-while`.
 
 1. Crea un programma calcolatrice con menu
 2. Mostra opzioni: 1=Somma, 2=Sottrazione, 3=Moltiplicazione, 4=Divisione, 5=Esci
@@ -835,13 +835,11 @@ level: 2
 
 ---
 
-# Esempio pratico: validazione input numerico
+# Esempio: validazione dell'input
 
-Lettura di una temperatura: si ripete finché il valore è un numero nel campo del sensore.
+Si richiede la temperatura finché è un numero nel campo del sensore, con `while` e `continue`.
 
-<<< @/snippets/example42/main.c#validation c {*}{lines:true,maxHeight:'330px'}
-
-Mostra come usare `while`, `continue` e la validazione dell'input.
+<<< @/snippets/example42/main.c#validation c {*}{lines:true}
 
 ---
 level: 2
@@ -914,7 +912,7 @@ level: 2
 
 # Esercizio: statistiche delle misure
 
-Livello sfida, in coppia. Come il monitor di temperatura, ma con un numero di letture scelto dall'utente.
+Come il monitor di temperatura, ma con un numero di letture scelto dall'utente.
 
 1. Chiedi quante letture acquisire, tra 1 e 20; se il numero non è valido, richiedilo (`do-while`)
 2. Leggi le temperature con un ciclo `for`
@@ -976,7 +974,7 @@ level: 2
 
 # Esercizio: tavola pitagorica
 
-Livello standard, in coppia. **Obiettivo:** usare cicli annidati per creare una tabella.
+**Obiettivo:** usare cicli annidati per creare una tabella.
 
 Scrivere un programma che stampa la tavola pitagorica da 1 a 10:
 
@@ -1050,7 +1048,7 @@ level: 2
 
 ::right::
 
-Livello base, in coppia. **Obiettivo:** usare `break` per uscire da un ciclo di ricerca.
+**Obiettivo:** usare `break` per uscire da un ciclo di ricerca.
 
 **Esempio:**
 
@@ -1279,7 +1277,7 @@ level: 2
 
 # Esercizio: trova gli errori
 
-Livello base, in coppia. Identificate e correggete gli errori nei seguenti frammenti di codice:
+Identificate e correggete gli errori nei seguenti frammenti di codice:
 
 ```c
 // 1. Sum of the first N numbers
@@ -1319,7 +1317,7 @@ level: 2
 
 # Esercizio: contatore pari e dispari
 
-Livello standard, in coppia. **Obiettivo:** contare e sommare valori pari e dispari letti da input.
+**Obiettivo:** contare e sommare valori pari e dispari letti da input.
 
 1. Chiedi all'utente di inserire una sequenza di numeri interi positivi
 2. Termina quando l'utente inserisce 0
@@ -1359,7 +1357,7 @@ level: 2
 
 # Esercizio: fattoriale con validazione
 
-Livello standard, in coppia. **Obiettivo:** calcolare il fattoriale di un numero con validazione dell'input.
+**Obiettivo:** calcolare il fattoriale di un numero con validazione dell'input.
 
 1. Chiedi all'utente un numero intero tra 0 e 12
 2. Se il numero non è valido, continua a chiederlo (usa `do-while`)
@@ -1396,7 +1394,7 @@ level: 2
 
 # Esercizio: verifica numero primo
 
-Livello sfida, in coppia. **Obiettivo:** verificare se un numero è primo.
+**Obiettivo:** verificare se un numero è primo.
 
 1. Chiedi all'utente un numero intero positivo maggiore di 1
 2. Verifica se il numero è primo usando un ciclo

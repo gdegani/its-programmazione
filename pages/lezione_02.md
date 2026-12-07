@@ -581,8 +581,6 @@ level: 2
 
 # Esercizio 1: da Celsius a Fahrenheit
 
-Livello base, in coppia.
-
 Scrivere un programma che:
 
 - legge una temperatura in gradi Celsius (`float`)
@@ -602,8 +600,6 @@ level: 2
 ---
 
 # Esercizio 2: da ADC a temperatura
-
-Livello standard, in coppia.
 
 Un sensore di temperatura LM35 produce **10 mV per ogni grado Celsius**: a 25 °C dà 0,25 V. L'uscita è collegata a un ADC a **10 bit** con $V_{REF} = 5$ V, che la converte in un valore grezzo.
 
@@ -805,7 +801,7 @@ level: 2
 
 # Esercizio 3: controllo delle misure
 
-Livello sfida, in coppia. Senza `if`, che si vedrà nella lezione 3: ogni risultato è il valore (`0` o `1`) di un'espressione con operatori relazionali e logici, stampato con `printf("%d\n", ...)`.
+Senza `if`, che si vedrà nella lezione 3: ogni risultato è il valore (`0` o `1`) di un'espressione con operatori relazionali e logici, stampato con `printf("%d\n", ...)`.
 
 Scrivere un programma che legge due misure di temperatura (`float`) e stampa:
 

@@ -4,13 +4,9 @@ int main(void) {
     // #region menu
     int choice;
     int running = 0;
-
     do {
         printf("\n===== MACHINE MENU =====\n");
-        printf("1. Start\n");
-        printf("2. Stop\n");
-        printf("3. Status\n");
-        printf("0. Exit\n");
+        printf("1. Start  2. Stop  3. Status  0. Exit\n");
         printf("Choice: ");
         scanf("%d", &choice);
 
