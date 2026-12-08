@@ -1,24 +1,22 @@
 #include <stdio.h>
 #include <string.h>
+#define SIZE 20
 
-/* String length and concatenation */
-int main() {
-    char greeting[50] = "Hello";
-    char name[30] = "World";
-    
-    /* Find length of string */
-    int len_greeting = strlen(greeting);
-    printf("Length of '%s': %d\n", greeting, len_greeting);
-    
-    /* Concatenate strings */
-    strcat(greeting, " ");
-    strcat(greeting, name);
-    printf("Combined: %s\n", greeting);
-    
-    /* Copy string */
-    char copy[50];
-    strcpy(copy, greeting);
+int main(void) {
+    char code[SIZE] = "AB";
+    char number[SIZE] = "1234";
+    int length = strlen(code);  // characters before '\0'
+    printf("Length of %s: %d\n", code, length);
+    // Concatenation: at most the free space left
+    strncat(code, number, SIZE - strlen(code) - 1);
+    printf("Code: %s\n", code);
+    // Copy: strncpy does not always add the '\0'
+    char copy[SIZE];
+    strncpy(copy, code, SIZE - 1);
+    copy[SIZE - 1] = '\0';
     printf("Copy: %s\n", copy);
-    
+    if (strcmp(code, copy) == 0) {  // 0: equal strings
+        printf("Same code\n");
+    }
     return 0;
 }

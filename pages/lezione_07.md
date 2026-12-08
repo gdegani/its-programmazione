@@ -103,9 +103,7 @@ Si usa l'**operatore punto** `.` per accedere ai membri:
 
 <<< @/snippets/example79/main.c#demo c {*}{lines:true}
 
-**Attenzione**: per le stringhe (array di char) si usa `strcpy`, non l'assegnazione diretta!
-
-**Nota sulla sicurezza**: `strcpy` può causare buffer overflow se la stringa sorgente è più lunga del buffer destinazione. In codice di produzione, preferire `strncpy` o controllare sempre la dimensione!
+**Attenzione**: le stringhe (array di char) non si assegnano con `=`: si copiano con `strncpy`, come nella lezione 4, e si scrive il `'\0'` nell'ultima cella.
 
 ---
 level: 2

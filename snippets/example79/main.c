@@ -1,15 +1,16 @@
 #include <stdio.h>
 #include <string.h>
+#define NAME_SIZE 50
 
 int main(void) {
-    struct Student {char name[50]; int age; float grade;};
+    struct Student {char name[NAME_SIZE]; int age; float grade;};
     // #region demo
     struct Student s1;
-
-    // Assignment
+    // Assignment: strings are copied with strncpy
     s1.age = 20;
     s1.grade = 28.5;
-    strcpy(s1.name, "Marco Rossi");
+    strncpy(s1.name, "Marco Rossi", NAME_SIZE - 1);
+    s1.name[NAME_SIZE - 1] = '\0';
 
     // Reading
     printf("Name: %s\n", s1.name);

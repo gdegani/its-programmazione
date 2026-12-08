@@ -17,7 +17,7 @@ int main() {
         printf("p. PrintAll\n");
         printf("x. Exit\n");
         printf("\nChoice: ");
-        scanf("%s", choice);
+        scanf("%4s", choice);  // at most 4 characters + '\0'
 
         switch (choice[0]) {
             case 'a':

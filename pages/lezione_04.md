@@ -72,25 +72,23 @@ level: 2
 
 # Vettori: dichiarazione
 
-- Variabile Scalare: contiene 1 singolo valore:
+- Variabile scalare: contiene un solo valore
 
 ```c
 type identifier = value;
-int number = 3 ;
+int number = 3;
 ```
 
-- Variabili vettoriali: contengono più valori dello stesso tipo:
+- Vettore: contiene più valori dello stesso tipo
 
 ```c
-type identifier [ size ] = value;
-int numbers[ 3 ] = { 0, 1, 2 };
+type identifier[size] = {values};
+int numbers[3] = {0, 1, 2};
 ```
 
-- **dimensione** deve essere una costante intera, positiva, e nota al momento della compilazione
-- Contengono elementi dello stesso tipo scalare ( int, double, char,… )
-- L'indice è di tipo intero e non negativo
-- Il primo elemento ha indice 0 (posizione)
-- L'ultimo elemento ha indice N-1 ( N è la dimensione del vettore )
+- `size` è una costante intera positiva, nota al momento della compilazione
+- Gli elementi sono tutti dello stesso tipo (`int`, `double`, `char`...)
+- L'indice è un intero non negativo: il primo elemento ha indice 0, l'ultimo N-1 (N è la dimensione)
 
 ---
 level: 2
@@ -104,15 +102,11 @@ contigue e successive
 - Si accede ai singoli elementi indicando il nome del vettore seguito dall'indice fra parentesi quadre
 - Poiché ciascun elemento del vettore è del tipo indicato nella definizione, può essere utilizzato in tutti i contesti in cui si può usare una variabile di quel tipo
 
-<Transform :scale="1.3" >
-
 ```c
-int arr[10];
+int arr[10], x;
 scanf("%d", &arr[4]);
 x = arr[4] * 5;
 ```
-
-</Transform>
 
 ---
 layout: two-cols
@@ -125,14 +119,14 @@ level: 2
 - Valori scalari
 
 ```c
-int j = 2
-char c = ‘a’
+int j = 2;
+char c = 'a';
 ```
 
-- vettore di 5 elementi
+- Vettore di 5 elementi
 
 ```c
-int numbers[5]= {1,2,3,4,5}
+int numbers[5] = {1, 2, 3, 4, 5};
 ```
 
 ::right::
@@ -152,7 +146,7 @@ block-beta
     space:5
     n1["1"] n2["2"] n3["3"] n4["4"] n5["5"]
     space:5
-    l0["numeri[0]"] space l1["numeri[2]"] space l2["numeri[4]"]
+    l0["numbers[0]"] space l1["numbers[2]"] space l2["numbers[4]"]
 
     l0 --> n1
     l1 --> n3
@@ -168,17 +162,12 @@ level: 2
 # Vettori: scorrere con `for`
 
 - I vettori possono essere attraversati agevolmente mediante un ciclo **for**
-- Il nome di un vettore è usato dal compilatore come sinonimo dell’indirizzo di memoria del primo elemento del vettore
-- Si “sfora” il vettore quando si accede a elementi oltre i limiti del vettore
+- Il nome di un vettore è usato dal compilatore come sinonimo dell'indirizzo di memoria del primo elemento
+- Si "sfora" il vettore quando si accede a elementi oltre i suoi limiti
 
 ::right::
-<br>
-<br>
-<Transform :scale="1.3" >
 
 <<< @/snippets/example58/main.c#demo c {*}{lines:true}
-
-</Transform>
 
 ---
 level: 2
@@ -228,7 +217,7 @@ b = a;  // ❌ ERROR! Arrays cannot be copied with =
 
 ```c
 for (int i = 0; i < 5; i++) {
-    b[i] = a[i];  // ✅ Corretto
+    b[i] = a[i];  // ✅ Correct
 }
 ```
 
@@ -253,14 +242,58 @@ int arr[5] = {0};  // ✅ All elements set to 0
 ```
 
 ---
+layout: two-cols
 level: 2
 
 ---
 
-# Esercizi
+# Esercizio: letture sopra la soglia
 
-- Scrivere un programma che chieda quante letture di temperatura verranno introdotte dalla tastiera (max 100), le chieda tutte e successivamente visualizzi prima quelle sopra una soglia di allarme (50 °C) nell'ordine in cui sono state inserite e poi le altre nell'ordine inverso.
-- Scrivere un programma che, date in input N misure reali, con N che al massimo vale 100, stampi quante di esse sono maggiori della media e successivamente le stampi a video
+1. Chiedi quante letture acquisire, da 1 a 100, finché il numero non è valido
+2. Leggi le temperature in un vettore
+3. Stampa prima quelle sopra 50 °C, nell'ordine di inserimento
+4. Poi stampa le altre, in ordine inverso
+
+::right::
+
+```text
+Number of readings (1-100): 5
+Reading 1: 45.0
+Reading 2: 52.5
+Reading 3: 38.0
+Reading 4: 61.0
+Reading 5: 49.5
+Above 50.0: 52.5 61.0
+Others, reverse order: 49.5 38.0 45.0
+```
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Esercizio: misure sopra la media
+
+1. Chiedi il numero di misure, da 1 a 100, come nell'esercizio precedente
+2. Leggi le misure in un vettore e calcola la media
+3. Conta le misure maggiori della media e stampale
+
+Serve il vettore: la media si conosce solo dopo aver letto tutte le misure.
+
+::right::
+
+```text
+Number of readings (1-100): 5
+Reading 1: 20.0
+Reading 2: 25.0
+Reading 3: 30.0
+Reading 4: 18.0
+Reading 5: 22.0
+Average: 23.0
+Above the average: 2
+25.0 30.0
+```
 
 ---
 layout: figure-side
@@ -285,16 +318,16 @@ level: 2
 
 # Esercizio: crivello di Eratostene
 
-Scrivere un programma che richieda un numero n positivo e, usando il crivello di Eratostene, trovi e stampi i numeri primi minori o uguali a n *(vedi esempio example08)*.
+1. Chiedi un numero n, da 2 a 1000, finché non è valido
+2. Usa un vettore `prime`: 1 se il numero è ancora candidato, 0 se è stato cancellato
+3. Cancella i multipli di ogni numero rimasto, poi stampa i primi fino a n
 
----
-level: 2
+```text
+n (2-1000): 30
+Primes up to 30: 2 3 5 7 11 13 17 19 23 29
+```
 
----
-
-# Soluzione crivello di Eratostene
-
-<<< @/snippets/example08/main.c c {*}{lines:true,maxHeight:'400px'}
+La soluzione è alla fine della lezione.
 
 ---
 level: 2
@@ -332,19 +365,17 @@ level: 2
 
 Come per i vettori, il ciclo **for** si presta per attraversare righe e colonne:
 
-<Transform :scale="1.3">
-
 ```c
-int matrix[ROWS][COLUMNS];
-for (r=0; r<ROWS; r++)
-{
-    for (c=0; c<COLUMNS; c++)
+#define ROWS 3
+#define COLUMNS 4
+int matrix[ROWS][COLUMNS] = {0};
+for (int r = 0; r < ROWS; r++) {
+    for (int c = 0; c < COLUMNS; c++) {
         printf("%d ", matrix[r][c]);
-    printf("\n");
+    }
+    printf("\n");  // end of the row
 }
 ```
-
-</Transform>
 
 ---
 level: 2
@@ -404,26 +435,21 @@ level: 2
 
 # Matrici: memoria e inizializzazione
 
-- Le matrici sono memorizzate in un’area di memoria contigua per righe
-- La matrice m\[10\]\[20\] è memorizzata come 20 vettori consecutivi di 10 elementi
-- Un vettore o una matrice possono essere inizializzati elencando i valori delle singole celle della matrice o del vettore
+- Le matrici sono memorizzate in un'area di memoria contigua, per righe
+- La matrice `m[10][20]` è memorizzata come 10 righe consecutive di 20 elementi
+- Una matrice si inizializza elencando i valori delle celle, riga per riga
 
 ::right::
 
-<br>
-<Transform :scale="1.3">
-
 ```c
-int matrix [2][3] = {1,2,3,4,5,6};
+int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};
+int same[2][3] = {1, 2, 3, 4, 5, 6};
 ```
 
-</Transform>
-<br>
-
-||**0**|**1**|**2**|
-|---|---|---|---|
-|**0**|1|2|3|
-|**1**|4|5|6|
+| Riga | Colonna 0 | Colonna 1 | Colonna 2 |
+| --- | --- | --- | --- |
+| **0** | 1 | 2 | 3 |
+| **1** | 4 | 5 | 6 |
 
 ---
 level: 2
@@ -435,13 +461,46 @@ level: 2
 - Non c'è limite al numero delle dimensioni
 
 ```c
-int matrix [DIM_1][DIM_2]...[DIM_N] ;
+int cube[DIM_1][DIM_2][DIM_3];
 ```
 
-- Solitamente si usano costanti simboliche ( #define ) per definire le dimensioni dei vettori o delle matrici
-- Non è possibile copiare o confrontare due
-generici vettori (multidimensionali) usando gli
-operatori = o == sui nomi dei vettori stessi
+- Le dimensioni si definiscono di solito con costanti simboliche
+
+```c
+#define MACHINES 4
+#define SHIFTS 3
+int pieces[MACHINES][SHIFTS];
+```
+
+- Vettori e matrici non si copiano né si confrontano con `=` o `==` sui loro nomi: serve un ciclo
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Esercizio: produzione per macchina e turno
+
+Quattro macchine, tre turni: i pezzi prodotti stanno in `int pieces[4][3]`.
+
+1. Leggi i pezzi di ogni macchina, una riga per macchina
+2. Stampa il totale di ogni macchina (righe) e di ogni turno (colonne)
+3. Stampa la macchina che ha prodotto di più
+
+::right::
+
+```text
+Machine 1, pieces in 3 shifts: 120 130 125
+Machine 2, pieces in 3 shifts: 110 115 120
+Machine 3, pieces in 3 shifts: 135 128 132
+Machine 4, pieces in 3 shifts: 118 122 119
+Machine totals: 375 345 395 359
+Shift totals: 483 495 496
+Best machine: 3
+```
+
+**Suggerimento:** il totale di un turno somma una colonna: l'indice esterno è la colonna.
 
 ---
 level: 2
@@ -450,22 +509,17 @@ level: 2
 
 # Caratteri: codifica ASCII
 
-- Per memorizzare i simboli grafici corrispondenti ai caratteri bisogna associare
-un numero intero a ciascuno di essi
-- Lo standard ASCII definisce una codifica a 7 o 8 bit
-- I caratteri ASCII sono gestiti in C con variabili di tipo **char**. ovvero numeri interi ad 8 bit
+- Per memorizzare i caratteri si associa un numero intero a ciascuno di essi
+- Lo standard ASCII usa 7 bit (128 caratteri); le estensioni a 8 bit arrivano a 256
+- In C i caratteri sono variabili di tipo `char`, cioè interi a 8 bit
 - Esempio:
-<Transform :scale="1.5">
 
 ```c
-
-char character;
-char character = 'A'; // assignment with a character
-char character = 65;  // assignment with the decimal ASCII code
-char character = 0x41;  // assignment with the hexadecimal ASCII code
+char c1 = 'A';   // the character
+char c2 = 65;    // its decimal ASCII code
+char c3 = 0x41;  // its hexadecimal ASCII code
+// c1, c2 and c3 hold the same value
 ```
-
-</Transform>
 
 ---
 level: 2
@@ -474,16 +528,17 @@ level: 2
 
 # Caratteri: sequenze di escape
 
-- Caratteri "speciali" sono rappresentati con le sequenze di escape, ovvero premettendo il carattere '\\':
-  - \'
-  - \"
-  - \\?
-  - \\\\
+I caratteri speciali si scrivono con una sequenza di escape, che comincia con `\`:
 
-- Alcuni caratteri di controllo
-  - \\n - nuova linea
-  - \\r - ritorno a capo
-  - \\t - tabulazione
+| Sequenza | Significato |
+| --- | --- |
+| `\'` | apice |
+| `\"` | virgolette |
+| `\\` | backslash |
+| `\n` | nuova riga |
+| `\r` | ritorno a capo |
+| `\t` | tabulazione |
+| `\0` | carattere null (fine stringa) |
 
 ---
 level: 2
@@ -492,9 +547,9 @@ level: 2
 
 # Stringhe: terminatore null
 
-- Sono vettori di **char**  terminate dal carattere **null**
-- Null è un carattere speciale rappresentato con **\\0** (Ottale) o **0x00** (Esadecimale)
-- Attenzione:
+- Le stringhe sono vettori di `char` terminati dal carattere null
+- Null si scrive `'\0'` (ottale) o `0x00` (esadecimale)
+- Attenzione a non confonderlo con la cifra `'0'`:
 
 |Simbolo|Decimale|Esadecimale|
 |---|---|---|
@@ -508,15 +563,14 @@ level: 2
 
 # Stringhe: memoria necessaria
 
-- Poiché le stringhe sono terminate da null, una stringa di n caratteri, richiede n+1 byte di memoria.
+Poiché le stringhe sono terminate da null, una stringa di n caratteri richiede n+1 byte di memoria.
 
-Esempio:
+Esempio: `"Hello!"` ha 6 caratteri e occupa 7 byte.
 
-|||||||||
-|---|---|---|---|---|---|---|---|
-|**Char**|H|e|l|l|o|!|**\0**|
-|**Dec**|72|101|108|108|111|33|**0**|
-|**Hex**|48|65|6C|6C|6F|21|**0**|
+| Carattere | H | e | l | l | o | ! | `\0` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Decimale** | 72 | 101 | 108 | 108 | 111 | 33 | **0** |
+| **Esadecimale** | 48 | 65 | 6C | 6C | 6F | 21 | **00** |
 
 ---
 level: 2
@@ -527,8 +581,7 @@ level: 2
 
 ## Costanti
 
-Le stringhe costanti (string literal) sono sequenze di char racchiuse da doppi apici
-Esempi:
+Le stringhe costanti (string literal) sono sequenze di caratteri tra doppi apici. Esempi:
 
 - "Ciao"
 - "Hello World!"
@@ -537,8 +590,8 @@ Esempi:
 
 ## Variabili
 
-- Le stringhe variabili sono vettori di char di dimensione nota al momento della compilazione.
-- il vettore deve contenere anche il terminatore null.
+- Le stringhe variabili sono vettori di `char` di dimensione nota al momento della compilazione
+- Il vettore deve contenere anche il terminatore null
 
 ---
 level: 2
@@ -547,24 +600,17 @@ level: 2
 
 # Stringhe variabili: inizializzazione
 
-- Inizializzazione
-
-<Transform :scale="1.4">
-
 ```c
-#define MAX_LENGHT 100
-char str[100] = “Hello”;
-char str[MAX_LENGHT+1] = {‘H’,’e’,’l’,’l’,’o’} ;
+#define MAX_LENGTH 100
+char message[MAX_LENGTH + 1] = "Hello";
+char unit[3] = {'m', 'm', '\0'};  // same as "mm"
 ```
 
-</Transform>
-<br>
-
-- La dimensione massima viene solitamente gestita con #define
-- La lunghezza della stringa è data dal numero di caratteri fino al null escluso
-- La stringa è un vettore, posso quindi usare la notazione dei vettori per accedere ai singoli caratteri
-  - str\[0\] è il primo carattere
-  - str\[1\] è il secondo carattere
+- La dimensione massima si definisce di solito con `#define`, più 1 per il null
+- La lunghezza della stringa è il numero di caratteri prima del null
+- La stringa è un vettore: si accede ai singoli caratteri con l'indice
+  - `message[0]` è il primo carattere, `'H'`
+  - `message[1]` è il secondo carattere, `'e'`
 
 ---
 level: 2
@@ -577,7 +623,7 @@ level: 2
   - 'a' è un carattere che occupa 1 byte
   - "a" è una stringa di 2 char, il carattere 'a' ed il terminatore \0
 - Come per i vettori, il nome della stringa rappresenta per il compilatore una variabile contenente l'indirizzo di memoria del primo carattere della stringa.
-- Una stringa non può essere copiata con l'operatore '=', devo usare delle funzioni apposite.
+- Una stringa non si copia con l'operatore `=`: si usano funzioni apposite, come `strncpy`
 
 ---
 level: 2
@@ -642,9 +688,11 @@ level: 2
 
 **Regola d'oro**: Usare sempre le versioni con 'n' che limitano la dimensione!
 
+`strncpy` non aggiunge il `'\0'` se la sorgente è troppo lunga: va scritto a mano nell'ultima cella.
+
 ---
 layout: figure
-figureCaption: "source: cpprefence.com"
+figureCaption: "source: cppreference.com"
 figureUrl: /string_ctype.png
 level: 2
 
@@ -654,9 +702,7 @@ level: 2
 
 ---
 layout: figure
-
-figureCaption: "source: cpprefence.com"
-
+figureCaption: "source: cppreference.com"
 figureUrl: /string_string1.png
 level: 2
 
@@ -669,7 +715,7 @@ level: 2
 
 ---
 
-# Esempio: stringhe 1
+# Esempio: lunghezza, concatenazione e copia
 
 <<< @/snippets/example10/main.c c {*}{lines:true}
 
@@ -678,7 +724,7 @@ level: 2
 
 ---
 
-# Esempio: stringhe 2
+# Esempio: lettura e caratteri di una stringa
 
 <<< @/snippets/example11/main.c c {*}{lines:true}
 
@@ -687,29 +733,54 @@ level: 2
 
 ---
 
-# Esercizio 1: Contare le vocali
+# Esercizio: controllo del codice pezzo
 
-Scrivere un programma che:
+Un codice pezzo valido ha 6 caratteri: due lettere maiuscole e quattro cifre, come `AB1234`.
 
-- Legge una stringa da input (max 100 caratteri)
-- Conta quante vocali (a, e, i, o, u) sono presenti
-- Stampa il risultato
+1. Leggi il codice con `scanf("%20s", code)`
+2. Conta lettere, cifre e altri caratteri con `isalpha` e `isdigit` (`ctype.h`)
+3. Controlla la regola con `isupper` e `isdigit` e stampa `Valid code` o `Invalid code`
+
+```text
+Part code: AB-123
+Length: 6
+Letters: 2  Digits: 3  Others: 1
+Invalid code
+```
 
 ---
 level: 2
 
 ---
 
-# Esercizio 2: Invertire una stringa
+# Esercizio: numero di serie al contrario
 
-Scrivere un programma che:
+Il lettore legge l'etichetta capovolta: il numero di serie arriva al contrario.
 
-- Legge una stringa da input (max 100 caratteri)
-- Determina la lunghezza della stringa
-- Stampa i caratteri in ordine inverso (dal fine all'inizio)
-- Stampa anche la stringa invertita su una sola riga
+1. Leggi l'etichetta, al massimo 20 caratteri
+2. Calcola la lunghezza con un ciclo che si ferma al `'\0'`, senza `strlen`
+3. Copia i caratteri in ordine inverso in un secondo vettore e aggiungi il `'\0'`
+4. Stampa la lunghezza e il numero di serie
 
-**Suggerimento**: Usa un loop che parte dalla fine della stringa verso l'inizio
+```text
+Label: 7X6202NS
+Length: 8
+Serial number: SN2026X7
+```
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Soluzione: crivello di Eratostene
+
+<<< @/snippets/example08/main.c#input c {*}{lines:true}
+
+::right::
+
+<<< @/snippets/example08/main.c#sieve c {*}{lines:true}
 
 ---
 level: 2
