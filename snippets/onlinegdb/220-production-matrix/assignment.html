@@ -1,0 +1,13 @@
+<h3>Esercizio: produzione per macchina e turno</h3>
+<p>Quattro macchine lavorano su tre turni. I pezzi prodotti stanno in una matrice <code>int pieces[4][3]</code>: una riga per macchina, una colonna per turno. Il programma:</p>
+<ul><li>legge i pezzi di ogni macchina, una riga per macchina;</li><li>stampa il totale di ogni macchina (righe) e di ogni turno (colonne);</li><li>stampa la macchina che ha prodotto di più (a parità di totale, la prima).</li></ul>
+<p>Esempio di esecuzione:</p>
+<pre>Machine 1, pieces in 3 shifts: 120 130 125
+Machine 2, pieces in 3 shifts: 110 115 120
+Machine 3, pieces in 3 shifts: 135 128 132
+Machine 4, pieces in 3 shifts: 118 122 119
+Machine totals: 375 345 395 359
+Shift totals: 483 495 496
+Best machine: 3</pre>
+<p><b>Formato dell'output.</b> Le richieste (<code>Machine 1, pieces in 3 shifts: </code>) fanno parte dell'output e devono essere scritte esattamente così.</p>
+<p>Suggerimento: il totale di un turno somma una colonna, quindi l'indice esterno è la colonna.</p>

@@ -20,7 +20,7 @@ int main() {
   // Read the data
   for (int i = 0; i < n; i++) {
     printf("Subject %d: ", i+1);
-    scanf("%s", courses[i].subject);
+    scanf("%29s", courses[i].subject);  // at most 29 + '\0'
     printf("Grade: ");
     scanf("%d", &courses[i].grade);
   }

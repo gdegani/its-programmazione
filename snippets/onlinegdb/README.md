@@ -5,6 +5,7 @@ OnlineGDB ha qui una cartella con lo stesso numero: quando si crea o si modifica
 
 I titoli usano la numerazione a passi di 10 (010, 020, ...), così un nuovo compito si inserisce tra due esistenti senza rinumerare.
 Ogni cartella è un progetto CMake che compila da solo: contiene il codice iniziale, il testo (`assignment.html`) e i test case.
+Dai compiti della lezione 4 (190 in poi) c'è anche la soluzione di riferimento, in `solution/main.c`: va tenuta allineata ai test.
 
 | N. | Compito | Stato | Test |
 | --- | --- | --- | --- |
@@ -27,3 +28,9 @@ Ogni cartella è un progetto CMake che compila da solo: contiene il codice inizi
 | 160 | [Even and odd counter](160-even-and-odd-counter/) | bozza | 3 |
 | 170 | [Factorial with validation](170-factorial-with-validation/) | bozza | 3 |
 | 180 | [Prime number check](180-prime-number-check/) | bozza | 4 |
+| 190 | [Alarm readings](190-alarm-readings/) | bozza | 4 |
+| 200 | [Above the average](200-above-the-average/) | bozza | 4 |
+| 210 | [Sieve of Eratosthenes](210-sieve-of-eratosthenes/) | bozza | 4 |
+| 220 | [Production matrix](220-production-matrix/) | bozza | 4 |
+| 230 | [Part code check](230-part-code-check/) | bozza | 4 |
+| 240 | [Reverse serial number](240-reverse-serial-number/) | bozza | 4 |

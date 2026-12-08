@@ -23,7 +23,7 @@ int main() {
 
     for (int i = 0; i < noOfRecords; i++) {
         printf("Enter subject %d: ", i + 1);
-        scanf("%s", (ptr + i)->subject);
+        scanf("%29s", (ptr + i)->subject);  // at most 29 + '\0'
         printf("Enter marks for subject %d: ", i + 1);
         scanf("%d", &(ptr + i)->marks);
     }
