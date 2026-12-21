@@ -24,7 +24,7 @@
     "slidev-theme-excali-slide": "^1.4.0"
   },
   "devDependencies": {
-    "@slidev/types": "^53.2.1",
+    "@slidev/types": "^53.5.1",
     "dompurify": "^3.5.1",
     "esbuild": "^0.28.2",
     "playwright-chromium": "^1.66.0"
