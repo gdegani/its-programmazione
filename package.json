@@ -24,6 +24,7 @@
     "slidev-theme-excali-slide": "^1.4.0"
   },
   "devDependencies": {
+    "@slidev/addon-comark": "^53.5.2",
     "@slidev/types": "^53.5.1",
     "dompurify": "^3.5.1",
     "esbuild": "^0.28.2",
