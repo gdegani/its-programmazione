@@ -7,15 +7,10 @@ int square(int n) {
 
 int main(void) {
     int x = 5;
-    int result = square(x);  // Function call
-    
+    int result = square(x);  // function call
     printf("The square of %d is %d\n", x, result);
-    // Output: The square of 5 is 25
-    
-    // Direct call inside printf
+    // direct call inside printf
     printf("The square of 7 is %d\n", square(7));
-    // Output: The square of 7 is 49
-    
     return 0;
 }
 // #endregion demo

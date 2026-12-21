@@ -65,13 +65,13 @@ title: Istruzioni condizionali e cicli
 
 ---
 src: ./pages/lezione_04.md
-title: Vettori, matrici e stringhe
+title: Vettori, matrici, stringhe e funzioni
 
 ---
 
 ---
 src: ./pages/lezione_05.md
-title: Funzioni, puntatori e progetti multi-file
+title: Puntatori e progetti multi-file
 
 ---
 

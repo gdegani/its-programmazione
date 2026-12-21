@@ -5,7 +5,7 @@ coverDate:
 
 ---
 
-# 5 - Funzioni, puntatori e progetti multi-file
+# 5 - Puntatori e progetti multi-file
 
 Ing. Giancarlo Degani
 
@@ -18,155 +18,26 @@ level: 2
 
 In coppia:
 
-1. Dato `int values[4] = {10, 20, 30, 40};`, quanto vale `values[4]`?
+1. Prevedete l'output senza eseguire il programma:
+
+```c
+int twice(int n) {
+    n = n * 2;
+    return n;
+}
+
+int main(void) {
+    int x = 4;
+    int y = twice(x);
+    printf("%d %d\n", x, y);
+    return 0;
+}
+```
+
 2. Quanti byte servono per memorizzare la stringa `"OK"`?
-3. Scrivete il ciclo che somma i quattro valori e confrontatelo con quello di un'altra coppia.
+3. Eseguite il programma e confrontate il risultato con la previsione.
 
-**Domanda finale:** se la somma serve in due punti del programma, copiate il codice due volte?
-
----
-level: 2
-
----
-
-# Funzioni in C
-
-## Perché usare le funzioni?
-
-- **Riutilizzo** del codice
-- **Modularità**: dividere problemi complessi in parti più semplici
-- **Leggibilità**: codice più chiaro e organizzato
-- **Manutenibilità**: più facile correggere e aggiornare
-
----
-level: 2
-
----
-
-## Struttura di un programma C
-
-<<< @/snippets/example67/main.c#demo c {*}{lines:true}
-
----
-level: 2
-
----
-
-# Dichiarazione vs Definizione
-
-## Dichiarazione (prototipo)
-
-Indica al compilatore **come** chiamare la funzione (firma):
-
-```c
-float triangle_area(float base, float height);
-```
-
-## Definizione
-
-Fornisce il **corpo** della funzione (implementazione):
-
-```c
-float triangle_area(float base, float height) {
-    return base * height / 2.0f;
-}
-```
-
-## Regola
-
-Una funzione deve essere **dichiarata o definita** prima di essere chiamata
-
----
-level: 2
-
----
-
-# Esempio: dichiarazione e definizione
-
-<<< @/snippets/example66/main.c#demo c {*}{lines:true}
-
----
-level: 2
-
----
-
-# Componenti di una funzione
-
-```c
-return_type function_name(param_type1 param1, param_type2 param2) {
-    // Function body
-    return value;  // Optional for void
-}
-```
-
-| Componente | Descrizione |
-|------------|-------------|
-| **tipo_ritorno** | Tipo del valore restituito (`int`, `float`, `void`, ecc.) |
-| **nome_funzione** | Identificatore della funzione |
-| **parametri** | Lista di input (può essere vuota) |
-| **corpo** | Blocco di istruzioni |
-| **return** | Valore restituito (obbligatorio se tipo_ritorno ≠ void) |
-
----
-level: 2
-
----
-
-# Chiamata di funzione
-
-<<< @/snippets/example65/main.c#demo c {*}{lines:true}
-
-## Nota
-
-- Il chiamante si **ferma** finché la funzione non termina
-- Il **valore di ritorno** può essere usato direttamente
-
----
-layout: two-cols
-level: 2
-
----
-
-# Variabili locali
-
-Le variabili dichiarate dentro una funzione sono **locali**:
-
-<<< @/snippets/example64/main.c#demo c {*}{lines:true}
-
-::right::
-
-**Output:**
-
-```text
-main: x = 5
-function_a: x = 10
-function_b: x = 20
-main: x = 5
-```
-
----
-layout: two-cols
-level: 2
-
----
-
-# Passaggio per valore
-
-In C, i parametri sono passati **per valore** (copia):
-
-<<< @/snippets/example63/main.c#demo c {*}{lines:true}
-
-::right::
-
-**Output:**
-
-```text
-Before: x = 5
-Inside the function: n = 6
-After: x = 5
-```
-
-La funzione modifica solo la **copia** del parametro, non l'originale!
+**Domanda finale:** come può una funzione azzerare un contatore che appartiene al `main`?
 
 ---
 level: 2
@@ -260,26 +131,38 @@ Gli array sono sempre passati **per riferimento** (come puntatori):
 <<< @/snippets/example68/main.c#main c {*}{lines:true}
 
 ---
-layout: two-cols
+layout: figure-side
+figureUrl: "/Sieve_of_Eratosthenes_animation.gif"
+figureCaption: "source: wikipedia.org"
 level: 2
 
 ---
 
-# Void Functions
+# Il crivello di Eratostene
 
-Functions with `void` return type do not return any value:
+Il crivello di [Eratostene](https://it.wikipedia.org/wiki/Crivello_di_Eratostene) è un metodo che consente di trovare i numeri primi fino ad un certo n prefissato.
 
-<<< @/snippets/example60/main.c#demo c {*}{lines:true}
+- si scrivono tutti i numeri naturali a partire da 2 fino n
+- si cancellano tutti i multipli del primo numero
+- si passa al successivo numero non cancellato e si ripete l'operazione con i numeri che seguono
 
-::right::
-**Output:**
+---
+level: 2
+
+---
+
+# Esercizio: crivello di Eratostene
+
+1. Scrivi `int read_limit(void)`: chiede n, da 2 a 1000, finché non è valido
+2. Scrivi `void sieve(int prime[], int n)`: 1 se il numero è ancora candidato, 0 se è cancellato
+3. Scrivi `void print_primes(int prime[], int n)` e usa le tre funzioni nel `main`
 
 ```text
-====================
-Hello, Mario!
-Hello, Luigi!
-====================
+n (2-1000): 30
+Primes up to 30: 2 3 5 7 11 13 17 19 23 29
 ```
+
+La soluzione è alla fine della lezione.
 
 ---
 level: 2
@@ -1066,6 +949,20 @@ int main(void) {
     return 0;
 }
 ```
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Soluzione: crivello di Eratostene
+
+<<< @/snippets/example08/main.c#input c {*}{lines:true}
+
+::right::
+
+<<< @/snippets/example08/main.c#sieve c {*}{lines:true}
 
 ---
 level: 2

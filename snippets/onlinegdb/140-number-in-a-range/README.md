@@ -1,6 +1,6 @@
 # 140 - Number in a range
 
-Copia del compito OnlineGDB [140 - Number in a range](https://www.onlinegdb.com/t/as/435676) (stato: bozza).
+Copia del compito OnlineGDB [140 - Number in a range](https://www.onlinegdb.com/t/as/435676) (stato: pubblicato).
 
 * `assignment.html`: testo del compito, come nell'editor di OnlineGDB
 * `main.c`: codice iniziale dato agli studenti

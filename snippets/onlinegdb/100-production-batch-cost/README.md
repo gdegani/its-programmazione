@@ -1,6 +1,6 @@
 # 100 - Production batch cost
 
-Copia del compito OnlineGDB [100 - Production batch cost](https://www.onlinegdb.com/t/as/435672) (stato: bozza).
+Copia del compito OnlineGDB [100 - Production batch cost](https://www.onlinegdb.com/t/as/435672) (stato: pubblicato).
 
 * `assignment.html`: testo del compito, come nell'editor di OnlineGDB
 * `main.c`: codice iniziale dato agli studenti

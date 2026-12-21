@@ -1,20 +1,19 @@
 // #region demo
 #include <stdio.h>
 
-void greet(const char *name) {
-    printf("Hello, %s!\n", name);
-}
-
 void print_line(void) {
     printf("====================\n");
 }
 
+void print_reading(int sensor, double value) {
+    printf("Sensor %d: %.1f\n", sensor, value);
+}
+
 int main(void) {
     print_line();
-    greet("Mario");
-    greet("Luigi");
+    print_reading(1, 21.5);
+    print_reading(2, 23.0);
     print_line();
-    
     return 0;
 }
 // #endregion demo
