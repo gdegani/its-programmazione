@@ -1,0 +1,16 @@
+<h3>Esercizio: controllo dimensionale dei pezzi</h3>
+<p>Il programma controlla il diametro dei pezzi prodotti, misurato in micrometri (um). Legge il diametro nominale, la tolleranza e il numero di pezzi, da 1 a 100, che richiede finché non è valido. Per ogni pezzo legge la misura e stampa lo scostamento dal nominale e l'esito; alla fine stampa quanti pezzi sono buoni.</p>
+<p>Scrivete e usate tre funzioni:</p>
+<ul><li><code>int deviation(int measured, int nominal)</code>: restituisce lo scostamento, cioè la differenza in valore assoluto;</li><li><code>int is_good(int measured, int nominal, int tolerance)</code>: restituisce 1 se lo scostamento non supera la tolleranza, 0 altrimenti;</li><li><code>void print_part(int number, int dev, int good)</code>: stampa la riga del pezzo.</li></ul>
+<p>Esempio di esecuzione:</p>
+<pre>Nominal (um): 20000
+Tolerance (um): 50
+Parts (1-100): 3
+Part 1 (um): 20030
+Part 1: deviation 30 OK
+Part 2 (um): 19940
+Part 2: deviation 60 REJECTED
+Part 3 (um): 20050
+Part 3: deviation 50 OK
+Good parts: 2 of 3</pre>
+<p><b>Formato dell'output.</b> Le richieste (<code>Nominal (um): </code>, <code>Tolerance (um): </code>, <code>Parts (1-100): </code> e <code>Part 1 (um): </code>) fanno parte dell'output e devono essere scritte esattamente così. Un pezzo con scostamento uguale alla tolleranza è buono.</p>

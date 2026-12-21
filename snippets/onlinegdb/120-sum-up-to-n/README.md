@@ -1,6 +1,6 @@
 # 120 - Sum up to N
 
-Copia del compito OnlineGDB [120 - Sum up to N](https://www.onlinegdb.com/t/as/435674) (stato: bozza).
+Copia del compito OnlineGDB [120 - Sum up to N](https://www.onlinegdb.com/t/as/435674) (stato: pubblicato).
 
 * `assignment.html`: testo del compito, come nell'editor di OnlineGDB
 * `main.c`: codice iniziale dato agli studenti

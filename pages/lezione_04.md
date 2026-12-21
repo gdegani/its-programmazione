@@ -5,7 +5,7 @@ coverDate:
 
 ---
 
-# 4 - Vettori, matrici e stringhe
+# 4 - Vettori, matrici, stringhe e funzioni
 
 Ing. Giancarlo Degani
 
@@ -294,40 +294,6 @@ Average: 23.0
 Above the average: 2
 25.0 30.0
 ```
-
----
-layout: figure-side
-figureUrl: "/Sieve_of_Eratosthenes_animation.gif"
-figureCaption: "source: wikipedia.org"
-level: 2
-
----
-
-# Il crivello di Eratostene
-
-Il crivello di [Eratostene](https://it.wikipedia.org/wiki/Crivello_di_Eratostene) è un metodo che consente di trovare i numeri primi fino ad un certo n prefissato.
-
-- si scrivono tutti i numeri naturali a partire da 2 fino n
-- si cancellano tutti i multipli del primo numero
-- si passa al successivo numero non cancellato e si ripete l'operazione con i numeri che seguono
-
----
-level: 2
-
----
-
-# Esercizio: crivello di Eratostene
-
-1. Chiedi un numero n, da 2 a 1000, finché non è valido
-2. Usa un vettore `prime`: 1 se il numero è ancora candidato, 0 se è stato cancellato
-3. Cancella i multipli di ogni numero rimasto, poi stampa i primi fino a n
-
-```text
-n (2-1000): 30
-Primes up to 30: 2 3 5 7 11 13 17 19 23 29
-```
-
-La soluzione è alla fine della lezione.
 
 ---
 level: 2
@@ -769,18 +735,315 @@ Serial number: SN2026X7
 ```
 
 ---
+level: 2
+
+---
+
+# Funzioni in C
+
+## Perché usare le funzioni?
+
+- **Riutilizzo** del codice
+- **Modularità**: dividere problemi complessi in parti più semplici
+- **Leggibilità**: codice più chiaro e organizzato
+- **Manutenibilità**: più facile correggere e aggiornare
+
+Avete già usato funzioni scritte da altri: `printf`, `scanf`, `strlen`, `isdigit`.
+Ora impariamo a scriverne di nostre.
+
+---
+level: 2
+
+---
+
+# Struttura di un programma C
+
+<<< @/snippets/example67/main.c#demo c {*}{lines:true}
+
+---
+level: 2
+
+---
+
+# Dichiarazione vs Definizione
+
+## Dichiarazione (prototipo)
+
+Indica al compilatore **come** chiamare la funzione (firma):
+
+```c
+float triangle_area(float base, float height);
+```
+
+## Definizione
+
+Fornisce il **corpo** della funzione (implementazione):
+
+```c
+float triangle_area(float base, float height) {
+    return base * height / 2.0f;
+}
+```
+
+## Regola
+
+Una funzione deve essere **dichiarata o definita** prima di essere chiamata
+
+---
 layout: two-cols
 level: 2
 
 ---
 
-# Soluzione: crivello di Eratostene
+# Esempio: dichiarazione e definizione
 
-<<< @/snippets/example08/main.c#input c {*}{lines:true}
+<<< @/snippets/example66/main.c#declarations c {*}{lines:true}
 
 ::right::
 
-<<< @/snippets/example08/main.c#sieve c {*}{lines:true}
+<<< @/snippets/example66/main.c#definitions c {*}{lines:true}
+
+---
+level: 2
+
+---
+
+# Componenti di una funzione
+
+```c
+return_type function_name(param_type1 param1, param_type2 param2) {
+    // Function body
+    return value;  // Optional for void
+}
+```
+
+| Componente | Descrizione |
+|------------|-------------|
+| `return_type` | Tipo del valore restituito (`int`, `float`, `void`, ecc.) |
+| `function_name` | Identificatore della funzione |
+| parametri | Lista di input (può essere vuota) |
+| corpo | Blocco di istruzioni tra `{` e `}` |
+| `return` | Valore restituito (obbligatorio se il tipo non è `void`) |
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Chiamata di funzione
+
+<<< @/snippets/example65/main.c#demo c {*}{lines:true}
+
+::right::
+
+**Output:**
+
+```text
+The square of 5 is 25
+The square of 7 is 49
+```
+
+- Il chiamante si **ferma** finché la funzione non termina
+- Il **valore di ritorno** si può salvare in una variabile o usare direttamente
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Variabili locali
+
+<<< @/snippets/example64/main.c#demo c {*}{lines:true}
+
+::right::
+
+Le variabili dichiarate dentro una funzione sono **locali**: esistono solo lì.
+
+**Output:**
+
+```text
+main: x = 5
+function_a: x = 10
+function_b: x = 20
+main: x = 5
+```
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Passaggio per valore
+
+In C, i parametri sono passati **per valore** (copia):
+
+<<< @/snippets/example63/main.c#demo c {*}{lines:true}
+
+::right::
+
+**Output:**
+
+```text
+Before: x = 5
+Inside the function: n = 6
+After: x = 5
+```
+
+La funzione modifica solo la **copia** del parametro, non l'originale!
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Funzioni `void`
+
+Una funzione `void` non restituisce un valore: esegue solo delle azioni, come stampare.
+
+<<< @/snippets/example60/main.c#demo c {*}{lines:true}
+
+::right::
+
+**Output:**
+
+```text
+====================
+Sensor 1: 21.5
+Sensor 2: 23.0
+====================
+```
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# `return` anticipato
+
+<<< @/snippets/example84/main.c#demo c {*}{lines:true}
+
+::right::
+
+**Output:**
+
+```text
+2 3 5 7
+```
+
+- `return` termina subito la funzione: le righe dopo non vengono eseguite
+- Appena trova un divisore, `is_prime` restituisce 0 senza finire il ciclo
+- Non servono `break` né una variabile `found`, come nell'esercizio "verifica numero primo" della lezione 3
+
+---
+level: 2
+
+---
+
+# Errori comuni con le funzioni
+
+| Errore | Cosa succede |
+| --- | --- |
+| Chiamare la funzione prima di dichiararla | Il compilatore segnala `implicit declaration`: errore o warning, secondo la versione |
+| Funzione `int` senza `return` | Compila con un warning, ma il valore restituito è casuale |
+| Ignorare il valore restituito: `square(x);` | Nessun errore, ma il risultato si perde |
+| Passare `7.8` a un parametro `int` | Il valore diventa `7`, senza errori né warning |
+| Cambiare un parametro per cambiare la variabile del chiamante | Cambia solo la copia |
+
+Leggete sempre i warning: spesso indicano un errore vero.
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Errori comuni: prevedete l'output
+
+<<< @/snippets/example85/main.c#demo c {*}{lines:true}
+
+::right::
+
+In coppia, senza eseguire il programma:
+
+1. Che cosa stampa?
+2. Che cosa succede al risultato di `half(10)`?
+3. Eseguite il programma e confrontate.
+
+<!--
+Answer: it prints 3. The double 7.8 becomes the int 7 when it is passed to half(), and 7 / 2 is 3 in integer division.
+The result of half(10) is computed and then lost, because nobody stores or prints it.
+-->
+
+---
+level: 2
+
+---
+
+# Il debugger dentro le funzioni
+
+In OnlineGDB:
+
+1. **Breakpoint**: clic a sinistra del numero della riga con la chiamata
+2. **Debug**, poi **start** nella *Debug Console*
+3. Sulla riga della chiamata:
+   - **step into**: entra nella funzione
+   - **step over**: esegue la chiamata senza entrare
+   - **step out**: finisce la funzione e torna al chiamante
+4. **Call Stack**: le funzioni in corso, la più recente in alto
+5. **Local Variables**: solo le variabili della funzione in cui vi trovate
+
+---
+layout: figure-side
+figureUrl: "/onlinegdb_debug_function.jpg"
+figureCaption: "source: onlinegdb.com"
+level: 2
+
+---
+
+# Il debugger: dentro `deviation()`
+
+Dopo **step into** sulla riga 16:
+
+- **Call Stack**: `deviation` sopra `main`, che l'ha chiamata
+- **Local Variables**: solo `diff = -60`; le variabili del `main` non si vedono
+- La console mostra le copie ricevute dalla funzione
+
+In coppia: usate **step into** nell'esercizio che segue.
+
+---
+layout: two-cols
+level: 2
+
+---
+
+# Esercizio: controllo dimensionale dei pezzi
+
+Diametri in micrometri (um), con una tolleranza.
+
+1. Leggi nominale, tolleranza e numero di pezzi (1-100, finché non è valido)
+2. Scrivi `deviation()`: lo scostamento in valore assoluto
+3. Scrivi `is_good()`: 1 se lo scostamento non supera la tolleranza
+4. Scrivi `print_part()` e conta i pezzi buoni
+
+::right::
+
+```text
+Nominal (um): 20000
+Tolerance (um): 50
+Parts (1-100): 3
+Part 1 (um): 20030
+Part 1: deviation 30 OK
+Part 2 (um): 19940
+Part 2: deviation 60 REJECTED
+Part 3 (um): 20050
+Part 3: deviation 50 OK
+Good parts: 2 of 3
+```
 
 ---
 level: 2
@@ -793,7 +1056,7 @@ In coppia, senza consultare le slide, scrivete:
 
 - tre cose che avete imparato oggi;
 - una cosa che non avete ancora capito bene;
-- una cosa che sapete spiegare al vostro compagno: perché un vettore di N elementi ha gli indici da 0 a N-1, e perché la stringa `"OK"` occupa 3 byte;
+- una cosa che sapete spiegare al vostro compagno: perché un vettore di N elementi ha gli indici da 0 a N-1, e perché una funzione non può cambiare la variabile che le passate;
 - una cosa che proverete nella prossima lezione.
 
 Confrontate poi le vostre risposte con un'altra coppia.

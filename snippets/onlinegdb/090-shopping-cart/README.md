@@ -1,6 +1,6 @@
 # 090 - Shopping cart
 
-Copia del compito OnlineGDB [090 - Shopping cart](https://www.onlinegdb.com/t/as/435671) (stato: bozza).
+Copia del compito OnlineGDB [090 - Shopping cart](https://www.onlinegdb.com/t/as/435671) (stato: pubblicato).
 
 * `assignment.html`: testo del compito, come nell'editor di OnlineGDB
 * `main.c`: codice iniziale dato agli studenti
