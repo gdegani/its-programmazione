@@ -28,7 +28,7 @@
     "@slidev/types": "^53.5.1",
     "dompurify": "^3.5.1",
     "esbuild": "^0.28.2",
-    "playwright-chromium": "^1.66.0"
+    "playwright-chromium": "^1.66.1"
   },
   "allowScripts": {
     "esbuild": true,
